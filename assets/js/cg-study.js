@@ -89,7 +89,7 @@
       arExp: 'الدوران حول محور x₁ معناه إن الصف الأول والعمود الأول بيثبتوا الإحداثي الأول (1, 0, 0)، والجزء 2×2 اللي تحت على اليمين بيبقى مصفوفة الدوران العادية [[c, −s], [s, c]] اللي بتلف +x₂ ناحية +x₃. لاحظ إن B حول x₃، و D حول x₂ (Lecture 5 — Slide 13).'
     },
     {
-      id: 'Q05', num: 5, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 6', type: 'MCQ',
+      id: 'Q05', num: 5, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 6', type: 'MCQ',
       concept: 'Rasterization Pipeline — Composition & Depth',
       stem: 'Two covered samples are shaded correctly. Which pipeline stage uses depth to select the visible opaque sample?',
       options: [
@@ -100,10 +100,10 @@
       ],
       ans: 'D',
       officialExp: '',
-      arExp: 'في المرحلة السادسة والأخيرة من الـ Rasterization Pipeline ("Combine samples into final image: depth, alpha") بنستخدم العمق (depth) عشان نختار العينة الظاهرة (الأقرب للكاميرا) للأجسام المعتمة (Lecture 4 — Slide 6).'
+      arExp: 'في المرحلة السادسة والأخيرة من الـ Rasterization Pipeline ("Combine samples into final image: depth, alpha") بنستخدم العمق (depth) عشان نختار العينة الظاهرة (الأقرب للكاميرا) للأجسام المعتمة (Lecture 3 — Slide 6).'
     },
     {
-      id: 'Q06', num: 6, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 48', type: 'MCQ',
+      id: 'Q06', num: 6, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 48', type: 'MCQ',
       concept: 'Temporal Aliasing — Wagon Wheel Effect',
       stem: 'An unmarked wheel has eight identical, evenly spaced spokes. It turns 45° between frames. How does it appear in the recording?',
       options: [
@@ -114,7 +114,7 @@
       ],
       ans: 'A',
       officialExp: '',
-      arExp: 'العجلة فيها 8 أسلاك متطابقة ومتساوية المسافات، يعني الزاوية بين كل سلك والتاني 360° ÷ 8 = 45°. لما تلف 45° بين كل فريم والتاني، كل سلك بيروح بالضبط مكان السلك اللي بعده، فتبان في التصوير كأنها واقفة ثابتة (stand still) — وده مثال كلاسيكي على الـ Temporal Aliasing (Lecture 4 — Slide 48).'
+      arExp: 'العجلة فيها 8 أسلاك متطابقة ومتساوية المسافات، يعني الزاوية بين كل سلك والتاني 360° ÷ 8 = 45°. لما تلف 45° بين كل فريم والتاني، كل سلك بيروح بالضبط مكان السلك اللي بعده، فتبان في التصوير كأنها واقفة ثابتة (stand still) — وده مثال كلاسيكي على الـ Temporal Aliasing (Lecture 3 — Slide 48).'
     },
     {
       id: 'Q07', num: 7, mod: 4, chapter: 'Lecture 5 (Ch. 5)', slides: 'Slide 3', type: 'MCQ',
@@ -145,7 +145,7 @@
       arExp: 'في السلايد 18، التعريف الأوسع للجرافيكس اتطور من مجرد "معلومات مرئية" لـ: "The use of computation to turn digital information into sensory stimuli" (تحويل المعلومات الرقمية لمؤثرات حسية عامة) (Lecture 1 — Slides 18–19).'
     },
     {
-      id: 'Q09', num: 9, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 7, 9', type: 'MCQ',
+      id: 'Q09', num: 9, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 7, 9', type: 'MCQ',
       concept: 'Occlusion vs Coverage',
       stem: 'Occlusion answers:',
       options: [
@@ -156,7 +156,7 @@
       ],
       ans: 'A',
       officialExp: '',
-      arExp: 'في مشكلة الـ Visibility عندنا سؤالين مهمين: الـ Coverage بيسأل "أنهي بيكسلات تحت المثلث؟"، والـ Occlusion (الحجب) بيسأل "أنهي جسم أقرب للكاميرا (وبيحجب اللي وراه)؟" (Lecture 4 — Slides 7, 9).'
+      arExp: 'في مشكلة الـ Visibility عندنا سؤالين مهمين: الـ Coverage بيسأل "أنهي بيكسلات تحت المثلث؟"، والـ Occlusion (الحجب) بيسأل "أنهي جسم أقرب للكاميرا (وبيحجب اللي وراه)؟" (Lecture 3 — Slides 7, 9).'
     },
     {
       id: 'Q10', num: 10, mod: 2, chapter: 'Lecture 2 (Ch. 2)', slides: 'Slides 40–41', type: 'MCQ',
@@ -299,7 +299,7 @@
       arExp: 'في الـ Orthonormal basis: لو ضربت المتجه في نفسه (i = j) يديك مربّع طوله = 1² = 1، ولو ضربت متجهين مختلفين (i ≠ j) فهما متعامدين فالضرب الداخلي = 0 (Lecture 2 — Slide 48).'
     },
     {
-      id: 'Q20', num: 20, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 18, 40', type: 'TF',
+      id: 'Q20', num: 20, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 18, 40', type: 'TF',
       concept: 'Ambiguity of Sampling / Aliasing',
       stem: 'Two different signals can produce exactly the same set of samples.',
       options: [
@@ -308,7 +308,7 @@
       ],
       ans: 'True',
       officialExp: '',
-      arExp: 'صح 100%! وده جوهر مشكلة الـ Aliasing: إشارتين مختلفتين (مثلاً تردد عالي وتردد منخفض) ممكن يمروا بنفس نقط القياس (samples) بالضبط فيطلعوا نفس العينات (Lecture 4 — Slides 18, 40).'
+      arExp: 'صح 100%! وده جوهر مشكلة الـ Aliasing: إشارتين مختلفتين (مثلاً تردد عالي وتردد منخفض) ممكن يمروا بنفس نقط القياس (samples) بالضبط فيطلعوا نفس العينات (Lecture 3 — Slides 18, 40).'
     },
     {
       id: 'Q21', num: 21, mod: 2, chapter: 'Lecture 2 (Ch. 2)', slides: 'Slide 30', type: 'MCQ',
@@ -351,7 +351,7 @@
       arExp: 'غلط! المحاضرة بتحذر بوضوح في سلايد 6: مينفعش تقارن أرقام إحداثيات من أنظمة مختلفة مباشرة (زي Polar (r,θ) مقابل Cartesian (x,y)) لأن نفس الأرقام معناها مختلف تماماً (Lecture 2 — Slide 6).'
     },
     {
-      id: 'Q24', num: 24, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 14, 26', type: 'MCQ',
+      id: 'Q24', num: 24, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 14, 26', type: 'MCQ',
       concept: 'Sample Placement Inside a Pixel',
       stem: 'Four coverage samples cluster at the pixel center and miss thin tips near its edges. What is a better placement?',
       options: [
@@ -362,7 +362,7 @@
       ],
       ans: 'A',
       officialExp: '',
-      arExp: 'لو جمّعت الـ 4 عينات في نفس نقطة المركز كأنك عملت عينة واحدة وهتفوّت الأطراف الرفيعة. الحل الأفضل إنك توزّع الـ 4 نقط على مساحة البيكسل كلها (Spread the four points across the pixel) (Lecture 4 — Slides 14, 26).'
+      arExp: 'لو جمّعت الـ 4 عينات في نفس نقطة المركز كأنك عملت عينة واحدة وهتفوّت الأطراف الرفيعة. الحل الأفضل إنك توزّع الـ 4 نقط على مساحة البيكسل كلها (Spread the four points across the pixel) (Lecture 3 — Slides 14, 26).'
     },
     {
       id: 'Q25', num: 25, mod: 1, chapter: 'Lecture 1 (Ch. 1)', slides: 'Slides 34, 38–39', type: 'MCQ',
@@ -421,7 +421,7 @@
       arExp: 'الدوران 90° عكس عقارب الساعة بيستخدم cos90=0 و sin90=1 فالمصفوفة [[0, −1], [1, 0]] بتحوّل أي نقطة (x, y) إلى (−y, x). إذن (1, 1) تروح لـ (−1, 1) (Lecture 5 — Slide 12).'
     },
     {
-      id: 'Q29', num: 29, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 12–14', type: 'MCQ',
+      id: 'Q29', num: 29, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 12–14', type: 'MCQ',
       concept: 'Why Exact Pixel Area Coverage Is Hard',
       stem: 'Why is the "fraction of pixel area covered" approach hard when several triangles overlap in a pixel?',
       options: [
@@ -432,7 +432,7 @@
       ],
       ans: 'B',
       officialExp: '',
-      arExp: 'حساب المساحة المغطاة بدقة هندسية بيبقى صعب جداً لما أكتر من مثلث يتداخلوا أو يخترقوا بعض جوه نفس البيكسل، لأن الجزء الظاهر من المثلث ممكن يتقسم لمناطق منفصلة وغير محدبة (separate, non-convex regions). عشان كده بنحلها بالـ Sampling (Lecture 4 — Slides 12–14).'
+      arExp: 'حساب المساحة المغطاة بدقة هندسية بيبقى صعب جداً لما أكتر من مثلث يتداخلوا أو يخترقوا بعض جوه نفس البيكسل، لأن الجزء الظاهر من المثلث ممكن يتقسم لمناطق منفصلة وغير محدبة (separate, non-convex regions). عشان كده بنحلها بالـ Sampling (Lecture 3 — Slides 12–14).'
     },
     {
       id: 'Q30', num: 30, mod: 1, chapter: 'Lecture 1 (Ch. 1)', slides: 'Slide 38', type: 'MCQ',
@@ -557,7 +557,7 @@
       arExp: 'اضرب المصفوفة [[−1, 0], [0, 1]] في (x, y) يطلع (−x, y): يعني إشارة x اتقلبت (يمين بقى شمال) و y ثابتة، وده انعكاس حوالين محور y (reflection across the y-axis) (Lecture 5 — Slide 15).'
     },
     {
-      id: 'Q39', num: 39, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 7, 10', type: 'MCQ',
+      id: 'Q39', num: 39, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 7, 10', type: 'MCQ',
       concept: 'Coverage Definition',
       stem: 'Coverage answers:',
       options: [
@@ -568,10 +568,10 @@
       ],
       ans: 'B',
       officialExp: '',
-      arExp: 'الـ Coverage (التغطية) بيجاوب على سؤال: أنهي بيكسلات بيغطيها أو يتقاطع معاها المثلث؟ (Which pixels overlap the triangle?) (Lecture 4 — Slides 7, 10).'
+      arExp: 'الـ Coverage (التغطية) بيجاوب على سؤال: أنهي بيكسلات بيغطيها أو يتقاطع معاها المثلث؟ (Which pixels overlap the triangle?) (Lecture 3 — Slides 7, 10).'
     },
     {
-      id: 'Q40', num: 40, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 20', type: 'MCQ',
+      id: 'Q40', num: 40, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 20', type: 'MCQ',
       concept: 'Piecewise Linear Reconstruction',
       stem: 'Piecewise linear reconstruction computes the value at a point by:',
       options: [
@@ -582,10 +582,10 @@
       ],
       ans: 'A',
       officialExp: '',
-      arExp: 'الـ Piecewise linear reconstruction بتحسب القيمة عند أي نقطة عن طريق الاستيفاء الخطي (توصيل خط مستقيم) بين أقرب عينتين (Linearly interpolating between the two closest samples). أما نسخ أقرب عينة بس فده Nearest Neighbor / Piecewise Constant (Lecture 4 — Slide 20).'
+      arExp: 'الـ Piecewise linear reconstruction بتحسب القيمة عند أي نقطة عن طريق الاستيفاء الخطي (توصيل خط مستقيم) بين أقرب عينتين (Linearly interpolating between the two closest samples). أما نسخ أقرب عينة بس فده Nearest Neighbor / Piecewise Constant (Lecture 3 — Slide 20).'
     },
     {
-      id: 'Q41', num: 41, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 19–20, 22–23', type: 'MCQ',
+      id: 'Q41', num: 41, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 19–20, 22–23', type: 'MCQ',
       concept: 'Smoothness of Reconstruction Methods',
       stem: 'Which reconstruction usually appears smoother?',
       options: [
@@ -596,10 +596,10 @@
       ],
       ans: 'C',
       officialExp: '',
-      arExp: 'الـ Linear Interpolation بيوصل بين العينات بشكل تدريجي ناعم، بينما Nearest Neighbor / Piecewise Constant بيعمل درجات حادة/مربعات (blocky/staircase) (Lecture 4 — Slides 19–20, 22–23).'
+      arExp: 'الـ Linear Interpolation بيوصل بين العينات بشكل تدريجي ناعم، بينما Nearest Neighbor / Piecewise Constant بيعمل درجات حادة/مربعات (blocky/staircase) (Lecture 3 — Slides 19–20, 22–23).'
     },
     {
-      id: 'Q42', num: 42, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 6', type: 'MCQ',
+      id: 'Q42', num: 42, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 6', type: 'MCQ',
       concept: 'Rasterization Pipeline Order',
       stem: 'Which sequence matches the main rasterization-pipeline sketch from the lecture?',
       options: [
@@ -610,10 +610,10 @@
       ],
       ans: 'C',
       officialExp: 'The lecture slide orders the processing stages from object positioning to final image composition.',
-      arExp: 'الترتيب الـ 6 الإجباري في سلايد 6: (1) Position/Transform → (2) Project للشاشة → (3) Sample coverage (نعرف أنهي بيكسلات جوه المثلث الأول!) → (4) Interpolate attributes عند العينات المغطاة → (5) Shade/Textures → (6) Combine (depth & alpha) (Lecture 4 — Slide 6).'
+      arExp: 'الترتيب الـ 6 الإجباري في سلايد 6: (1) Position/Transform → (2) Project للشاشة → (3) Sample coverage (نعرف أنهي بيكسلات جوه المثلث الأول!) → (4) Interpolate attributes عند العينات المغطاة → (5) Shade/Textures → (6) Combine (depth & alpha) (Lecture 3 — Slide 6).'
     },
     {
-      id: 'Q43', num: 43, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 16, 24', type: 'MCQ',
+      id: 'Q43', num: 43, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 16, 24', type: 'MCQ',
       concept: 'Definition of Sampling',
       stem: 'Sampling is best defined as:',
       options: [
@@ -624,7 +624,7 @@
       ],
       ans: 'B',
       officialExp: '',
-      arExp: 'الـ Sampling (أخذ العينات) هو قياس قيمة إشارة متصلة عند مواضع منفصلة (Measuring a signal at discrete locations). عكسها Reconstruction اللي هي إعادة بناء الإشارة من العينات (Lecture 4 — Slides 16, 24).'
+      arExp: 'الـ Sampling (أخذ العينات) هو قياس قيمة إشارة متصلة عند مواضع منفصلة (Measuring a signal at discrete locations). عكسها Reconstruction اللي هي إعادة بناء الإشارة من العينات (Lecture 3 — Slides 16, 24).'
     },
     {
       id: 'Q44', num: 44, mod: 1, chapter: 'Lecture 1 (Ch. 1)', slides: 'Slide 38', type: 'MCQ',
@@ -683,7 +683,7 @@
       arExp: 'الدوران (Rotation) بيتعرف بـ 3 شروط أساسية مع بعض: (1) يثبت نقطة الأصل (Fixed origin)، (2) يحافظ على المسافات (same distances)، (3) يحافظ على الاتجاه/التوجيه (same orientation، yani det > 0). لو عكس التوجيه يبقى Reflection، ولو حرك الأصل يبقى Translation (Lecture 5 — Slide 10).'
     },
     {
-      id: 'Q48', num: 48, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 2', type: 'MCQ',
+      id: 'Q48', num: 48, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 2', type: 'MCQ',
       concept: 'Rasterization vs Ray Tracing Use Case',
       stem: 'Which technique is generally preferred for a fast, interactive preview of vector artwork?',
       options: [
@@ -694,7 +694,7 @@
       ],
       ans: 'B',
       officialExp: '',
-      arExp: 'في سلايد 2: الـ Rasterization سريعة جداً (مليارات المثلثات في الثانية) وممتازة للمعاينة التفاعلية السريعة والرسومات المتجهة والخطوط، بينما Ray Tracing أبطأ وأقوى في الإضاءة الواقعية (Lecture 4 — Slide 2).'
+      arExp: 'في سلايد 2: الـ Rasterization سريعة جداً (مليارات المثلثات في الثانية) وممتازة للمعاينة التفاعلية السريعة والرسومات المتجهة والخطوط، بينما Ray Tracing أبطأ وأقوى في الإضاءة الواقعية (Lecture 3 — Slide 2).'
     },
     {
       id: 'Q49', num: 49, mod: 1, chapter: 'Lecture 1 (Ch. 1)', slides: 'Slides 38–39', type: 'MCQ',
@@ -740,7 +740,7 @@
       arExp: 'الرسمة بتورينا إننا باصّين من ناحية +x₂ (المحور الثابت)، والمتجه u اللي على محور +x₃ (يعني (0,0,1)) لف 90° عكس عقارب الساعة ووصل لمحور +x₁ (يعني (1,0,0)). جرب تعوّض بـ θ = +90° في مصفوفة R_x2 = [[c,0,s],[0,1,0],[−s,0,c]]: تبقى [[0,0,1],[0,1,0],[−1,0,0]] × (0,0,1)ᵀ = (1,0,0)ᵀ بالضبط! (Lecture 5 — Slides 6, 13).'
     },
     {
-      id: 'Q52', num: 52, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 16–17', type: 'MCQ',
+      id: 'Q52', num: 52, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 16–17', type: 'MCQ',
       concept: 'Sampling Rate vs Sampling Interval',
       stem: 'Two clips store the same number of uniformly spaced audio samples. Clip A spans 0.5 seconds and clip B spans 1 second, using the same convention for the start and end of each sampling interval. If clip B was sampled at 44.1 kHz, what is true of clip A?',
       options: [
@@ -751,10 +751,10 @@
       ],
       ans: 'D',
       officialExp: '',
-      arExp: 'نفس عدد العينات محشور في نص المدة (0.5 ثانية بدل 1 ثانية)! ده معناه إننا بنقيس أسرع مرتين: معدل أخذ العينات (rate) يتضاعف من 44.1 kHz لـ 88.2 kHz، والمسافة الزمنية بين كل عينة والتانية (interval) تقل للنص (Lecture 4 — Slides 16–17).'
+      arExp: 'نفس عدد العينات محشور في نص المدة (0.5 ثانية بدل 1 ثانية)! ده معناه إننا بنقيس أسرع مرتين: معدل أخذ العينات (rate) يتضاعف من 44.1 kHz لـ 88.2 kHz، والمسافة الزمنية بين كل عينة والتانية (interval) تقل للنص (Lecture 3 — Slides 16–17).'
     },
     {
-      id: 'Q53', num: 53, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 2', type: 'MCQ',
+      id: 'Q53', num: 53, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 2', type: 'MCQ',
       concept: 'Rasterization vs Ray Tracing Core Loop',
       stem: 'Which statement best describes rasterization?',
       options: [
@@ -765,7 +765,7 @@
       ],
       ans: 'B',
       officialExp: '',
-      arExp: 'احفظ الفرق الذهبي من سلايد 2: Rasterization = لكل Primitive (مثلث)، أنهي Pixels بتتغطى بيه؟ أما اختيار A ("لكل Pixel، أنهي Primitives ظاهرة؟") فده تعريف الـ Ray Tracing! (Lecture 4 — Slide 2).'
+      arExp: 'احفظ الفرق الذهبي من سلايد 2: Rasterization = لكل Primitive (مثلث)، أنهي Pixels بتتغطى بيه؟ أما اختيار A ("لكل Pixel، أنهي Primitives ظاهرة؟") فده تعريف الـ Ray Tracing! (Lecture 3 — Slide 2).'
     },
     {
       id: 'Q54', num: 54, mod: 1, chapter: 'Lecture 1 (Ch. 1)', slides: 'Slide 12', type: 'MCQ',
@@ -782,7 +782,7 @@
       arExp: 'في سلايد 12: حوالي 30% من المخ مخصص لمعالجة الرؤية، والعينين هما أعلى "منفذ" لنقل البيانات (highest-bandwidth port) للمخ البشري (Lecture 1 — Slide 12).'
     },
     {
-      id: 'Q55', num: 55, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 37, 40', type: 'MCQ',
+      id: 'Q55', num: 55, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 37, 40', type: 'MCQ',
       concept: 'Low-Frequency Signals',
       stem: 'Low-frequency signals vary:',
       options: [
@@ -793,7 +793,7 @@
       ],
       ans: 'B',
       officialExp: '',
-      arExp: 'التردد المنخفض (Low frequency) معناه إن الإشارة بتتغير ببطء (vary slowly)، بينما التردد العالي (High frequency) بيتغير بسرعة (vary rapidly) (Lecture 4 — Slides 37, 40).'
+      arExp: 'التردد المنخفض (Low frequency) معناه إن الإشارة بتتغير ببطء (vary slowly)، بينما التردد العالي (High frequency) بيتغير بسرعة (vary rapidly) (Lecture 3 — Slides 37, 40).'
     },
     {
       id: 'Q56', num: 56, mod: 2, chapter: 'Lecture 2 (Ch. 2)', slides: 'Slide 35', type: 'MCQ',
@@ -810,7 +810,7 @@
       arExp: 'قانون الـ L² inner product على [0,1] هو ∫₀¹ f(x)·g(x) dx = ∫₀¹ (x · 1) dx = [x² / 2] من 0 لـ 1 = 1/2 (Lecture 2 — Slide 35).'
     },
     {
-      id: 'Q57', num: 57, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 26', type: 'MCQ',
+      id: 'Q57', num: 57, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 26', type: 'MCQ',
       concept: 'Pixel Center Sampling Convention',
       stem: 'The pixel labeled (7,3) is sampled at its center using the lecture convention (x+0.5,y+0.5). What point is tested?',
       options: [
@@ -821,7 +821,7 @@
       ],
       ans: 'A',
       officialExp: 'Add 0.5 to both integer pixel indices.',
-      arExp: 'بحسب قاعدة المحاضرة في سلايد 26، البيكسل (x, y) مركزه عند (x+0.5, y+0.5). بنزود 0.5 على الاتنين: (7+0.5, 3+0.5) = (7.5, 3.5) (Lecture 4 — Slide 26).'
+      arExp: 'بحسب قاعدة المحاضرة في سلايد 26، البيكسل (x, y) مركزه عند (x+0.5, y+0.5). بنزود 0.5 على الاتنين: (7+0.5, 3+0.5) = (7.5, 3.5) (Lecture 3 — Slide 26).'
     },
     {
       id: 'Q58', num: 58, mod: 4, chapter: 'Lecture 5 (Ch. 5)', slides: 'Slides 5, 8–9', type: 'TF',
@@ -850,7 +850,7 @@
       arExp: 'المسافة بين أي نقطتين x و y هي ‖x − y‖. فالحفاظ على المسافة (Distance preservation / Isometry) معناه إن المسافة بعد التحويل بتساوي المسافة قبله: ‖f(x) − f(y)‖ = ‖x − y‖ (Lecture 5 — Slide 9).'
     },
     {
-      id: 'Q60', num: 60, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 28', type: 'MCQ',
+      id: 'Q60', num: 60, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 28', type: 'MCQ',
       concept: 'Top-Left Rule — Left Edge Definition',
       stem: 'A "left edge" of a triangle is:',
       options: [
@@ -861,7 +861,7 @@
       ],
       ans: 'A',
       officialExp: '',
-      arExp: 'في قاعدة الـ Top-Left Rule: الـ Top edge هو الضلع الأفقي اللي فوق كل الأضلاع، أما الـ Left edge فهو أي ضلع غير أفقي (nonhorizontal) واقع على الجانب الأيسر من المثلث (Lecture 4 — Slide 28).'
+      arExp: 'في قاعدة الـ Top-Left Rule: الـ Top edge هو الضلع الأفقي اللي فوق كل الأضلاع، أما الـ Left edge فهو أي ضلع غير أفقي (nonhorizontal) واقع على الجانب الأيسر من المثلث (Lecture 3 — Slide 28).'
     },
     {
       id: 'Q61', num: 61, mod: 2, chapter: 'Lecture 2 (Ch. 2)', slides: 'Slides 15, 19', type: 'MCQ',
@@ -906,7 +906,7 @@
       arExp: 'الشاشة فيها n² بيكسل لكن الخط نفسه طوله حوالي n بيكسل بس! فخوارزمية رسم الخط الكويسة لازم تعمل شغل متناسب مع عدد البيكسلات المرسومة في الخط نفسه O(n) مش كل بيكسلات الشاشة O(n²) (Lecture 1 — Slide 51).'
     },
     {
-      id: 'Q64', num: 64, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 39–40', type: 'TF',
+      id: 'Q64', num: 64, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 39–40', type: 'TF',
       concept: 'Audio Aliasing (Chirp Demo)',
       stem: 'In audio, aliasing can make a rising tone seem to fall back down.',
       options: [
@@ -915,7 +915,7 @@
       ],
       ans: 'True',
       officialExp: '',
-      arExp: 'صح! في تجربة الصوت في المحاضرة (Slides 39–40)، لما تردد النغمة يزيد عن قدرة معدل أخذ العينات، بيحصل Aliasing فبدل ما الصوت يفضل يعلى بيبدأ ينزل لتحت تاني (Lecture 4 — Slides 39–40).'
+      arExp: 'صح! في تجربة الصوت في المحاضرة (Slides 39–40)، لما تردد النغمة يزيد عن قدرة معدل أخذ العينات، بيحصل Aliasing فبدل ما الصوت يفضل يعلى بيبدأ ينزل لتحت تاني (Lecture 3 — Slides 39–40).'
     },
     {
       id: 'Q65', num: 65, mod: 1, chapter: 'Lecture 1 (Ch. 1)', slides: 'Slides 33–35', type: 'MCQ',
@@ -958,7 +958,7 @@
       arExp: 'غلط! القسمة على صفر (z = 0) غير معرّفة رياضياً (undefined)، فالنقطة اللي عمقها z = 0 بالنسبة للكاميرا مينفعش تتعوض في u = x/z (Lecture 1 — Slide 38).'
     },
     {
-      id: 'Q68', num: 68, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 45', type: 'MCQ',
+      id: 'Q68', num: 68, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 45', type: 'MCQ',
       concept: 'High-Pass Filter',
       stem: 'A high-pass filter preserves:',
       options: [
@@ -969,7 +969,7 @@
       ],
       ans: 'B',
       officialExp: '',
-      arExp: 'فلتر التردد العالي (High-pass filter) بيعدي التغيرات السريعة بس، وفي الصور التغيرات السريعة هي الحواف (Edges)! بينما الفلتر منخفض التردد (Low-pass) بيحتفظ بالمناطق الناعمة والـ blur (Lecture 4 — Slide 45).'
+      arExp: 'فلتر التردد العالي (High-pass filter) بيعدي التغيرات السريعة بس، وفي الصور التغيرات السريعة هي الحواف (Edges)! بينما الفلتر منخفض التردد (Low-pass) بيحتفظ بالمناطق الناعمة والـ blur (Lecture 3 — Slide 45).'
     },
     {
       id: 'Q69', num: 69, mod: 4, chapter: 'Lecture 5 (Ch. 5)', slides: 'Slide 2', type: 'MCQ',
@@ -1054,7 +1054,7 @@
       arExp: 'غلط! قاعدة الماسة (Diamond rule) بتنور البيكسل بس لو الخط قطع "الماسة الداخلية" بتاعته، أما قاعدة "أي بيكسل متقاطع" بتنور بيكسلات أكتر حتى لو الخط لمس الزاوية بس — عشان كده النتيجتين مختلفتين (Lecture 1 — Slides 48–49).'
     },
     {
-      id: 'Q75', num: 75, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 5', type: 'MCQ',
+      id: 'Q75', num: 75, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 5', type: 'MCQ',
       concept: 'Why Triangles Are Preferred in Graphics',
       stem: 'Why are triangles preferred in graphics?',
       options: [
@@ -1065,7 +1065,7 @@
       ],
       ans: 'D',
       officialExp: '',
-      arExp: 'المثلثات هي الملكة في الجرافيكس لكل الأسباب التلاتة معاً: دايماً مسطحة (planar)، سهلة الاستيفاء (barycentric interpolation)، وتقدر تقرّب أي سطح معقد (All of the above) (Lecture 4 — Slide 5).'
+      arExp: 'المثلثات هي الملكة في الجرافيكس لكل الأسباب التلاتة معاً: دايماً مسطحة (planar)، سهلة الاستيفاء (barycentric interpolation)، وتقدر تقرّب أي سطح معقد (All of the above) (Lecture 3 — Slide 5).'
     },
     {
       id: 'Q76', num: 76, mod: 1, chapter: 'Lecture 1 (Ch. 1)', slides: 'Slides 34–35', type: 'MCQ',
@@ -1108,7 +1108,7 @@
       arExp: 'أي متجهين غير متوازيين (linearly independent) في المستوى 2D بيقدروا يولّدوا بتركيباتهم الخطية كل نقط المستوى بالكامل (The entire plane) (Lecture 2 — Slides 45, 47).'
     },
     {
-      id: 'Q79', num: 79, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 27–28', type: 'MCQ',
+      id: 'Q79', num: 79, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 27–28', type: 'MCQ',
       concept: 'Why Edge Tie-Breaking Is Necessary',
       stem: 'Two triangles share an edge that passes exactly through a sample point and no tie-breaking rule is used. What can go wrong?',
       options: [
@@ -1119,10 +1119,10 @@
       ],
       ans: 'C',
       officialExp: '',
-      arExp: 'لو نقطة العينة وقعت بالضبط على ضلع مشترك بين مثلثين ومفيش قاعدة فصل (tie-breaking rule like Top-Left)، يا إما المثلثين يحسبوها فتترسم مرتين (غلط مع الشفافية) يا إما الاتنين يستبعدوها فتعمل ثقب/شرخ ومترسمش خالص! (Lecture 4 — Slides 27–28).'
+      arExp: 'لو نقطة العينة وقعت بالضبط على ضلع مشترك بين مثلثين ومفيش قاعدة فصل (tie-breaking rule like Top-Left)، يا إما المثلثين يحسبوها فتترسم مرتين (غلط مع الشفافية) يا إما الاتنين يستبعدوها فتعمل ثقب/شرخ ومترسمش خالص! (Lecture 3 — Slides 27–28).'
     },
     {
-      id: 'Q80', num: 80, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 28', type: 'MCQ',
+      id: 'Q80', num: 80, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 28', type: 'MCQ',
       concept: 'Top-Left Rule Application',
       stem: 'Triangle A=(0,4),B=(4,4),C=(0,0) has a horizontal TOP edge AB. Under the lecture top-left rule, a sample at (2,4) is:',
       options: [
@@ -1133,7 +1133,7 @@
       ],
       ans: 'B',
       officialExp: 'A sample on a top edge is included, provided other edge tests permit it.',
-      arExp: 'النقطة (2,4) واقعة بالضبط في منتصف الضلع الأفقي العلوي AB (Top edge). وتحت قاعدة الـ Top-Left Rule، أي نقطة على Top edge أو Left edge بتُعتبر داخل المثلث (Included) (Lecture 4 — Slide 28).'
+      arExp: 'النقطة (2,4) واقعة بالضبط في منتصف الضلع الأفقي العلوي AB (Top edge). وتحت قاعدة الـ Top-Left Rule، أي نقطة على Top edge أو Left edge بتُعتبر داخل المثلث (Included) (Lecture 3 — Slide 28).'
     },
     {
       id: 'Q81', num: 81, mod: 1, chapter: 'Lecture 1 (Ch. 1)', slides: 'Slide 47', type: 'MCQ',
@@ -1260,7 +1260,7 @@
       arExp: 'لأي مصفوفة متعامدة Q (تحقق QᵀQ = I): محدد الدوران (Rotation) موجب (+1) لأنه يحافظ على التوجيه، ومحدد الانعكاس (Reflection) سالب (−1) لأنه يعكس التوجيه. بالترتيب: Positive and negative (Lecture 5 — Slide 16).'
     },
     {
-      id: 'Q90', num: 90, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 46', type: 'MCQ',
+      id: 'Q90', num: 90, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 46', type: 'MCQ',
       concept: 'Superposition of Frequency Components',
       stem: 'Three frequency-component images contribute 50, 12, and −7 at one pixel. What is the reconstructed value?',
       options: [
@@ -1271,10 +1271,10 @@
       ],
       ans: 'C',
       officialExp: '',
-      arExp: 'الصورة هي مجموع مكوناتها الترددية (Superposition / Sum of frequency bands): نجمع التلات مساهمات عند البيكسل: 50 + 12 + (−7) = 55 (Lecture 4 — Slide 46).'
+      arExp: 'الصورة هي مجموع مكوناتها الترددية (Superposition / Sum of frequency bands): نجمع التلات مساهمات عند البيكسل: 50 + 12 + (−7) = 55 (Lecture 3 — Slide 46).'
     },
     {
-      id: 'Q91', num: 91, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 31–33', type: 'TF',
+      id: 'Q91', num: 91, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 31–33', type: 'TF',
       concept: 'Real LCD Pixel vs Ideal Square Approximation',
       stem: 'A real LCD pixel is exactly a perfectly uniform square of light.',
       options: [
@@ -1283,10 +1283,10 @@
       ],
       ans: 'False',
       officialExp: '',
-      arExp: 'غلط! فكرة إن البيكسل "مربع صغير متجانس الإضاءة" دي مجرد تقريب مفيد، لكن في الحقيقة بيكسل شاشة الـ LCD بيتكون من subpixels (RGB) وفراغات بينهم مش مربع متجانس بالضبط (Lecture 4 — Slides 31–33).'
+      arExp: 'غلط! فكرة إن البيكسل "مربع صغير متجانس الإضاءة" دي مجرد تقريب مفيد، لكن في الحقيقة بيكسل شاشة الـ LCD بيتكون من subpixels (RGB) وفراغات بينهم مش مربع متجانس بالضبط (Lecture 3 — Slides 31–33).'
     },
     {
-      id: 'Q92', num: 92, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slides 35, 40', type: 'MCQ',
+      id: 'Q92', num: 92, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slides 35, 40', type: 'MCQ',
       concept: 'Cause of Aliasing',
       stem: 'Aliasing occurs when:',
       options: [
@@ -1297,10 +1297,10 @@
       ],
       ans: 'A',
       officialExp: '',
-      arExp: 'الـ Aliasing بيحصل لما يكون أخذ العينات غير كافٍ (Sampling is insufficient / undersampling) مقارنة بسرعة تغيّر الإشارة (ترددها العالي) (Lecture 4 — Slides 35, 40).'
+      arExp: 'الـ Aliasing بيحصل لما يكون أخذ العينات غير كافٍ (Sampling is insufficient / undersampling) مقارنة بسرعة تغيّر الإشارة (ترددها العالي) (Lecture 3 — Slides 35, 40).'
     },
     {
-      id: 'Q93', num: 93, mod: 3, chapter: 'Lecture 4 (Ch. 3)', slides: 'Slide 42', type: 'MCQ',
+      id: 'Q93', num: 93, mod: 3, chapter: 'Lecture 3 (Ch. 3)', slides: 'Slide 42', type: 'MCQ',
       concept: 'Smooth Regions and Low Frequencies',
       stem: 'Smooth image regions correspond to:',
       options: [
@@ -1311,7 +1311,7 @@
       ],
       ans: 'B',
       officialExp: '',
-      arExp: 'المناطق الناعمة اللي لونها بيتغير ببطء في الصورة بتقابل الترددات المنخفضة (Low frequencies)، بينما الحواف الحادة بتقابل الترددات العالية (High frequencies) (Lecture 4 — Slide 42).'
+      arExp: 'المناطق الناعمة اللي لونها بيتغير ببطء في الصورة بتقابل الترددات المنخفضة (Low frequencies)، بينما الحواف الحادة بتقابل الترددات العالية (High frequencies) (Lecture 3 — Slide 42).'
     },
     {
       id: 'Q94', num: 94, mod: 4, chapter: 'Lecture 5 (Ch. 5)', slides: 'Slide 5', type: 'MCQ',
@@ -1535,7 +1535,7 @@
     { id: 'panel-orientation', title: 'الخريطة ونطاق المنهج', sub: '00 • ORIENTATION' },
     { id: 'panel-mod1', title: 'مقدمة، إسقاط، ورسم الخطوط', sub: '01 • LEC 1 (30 Qs)' },
     { id: 'panel-mod2', title: 'مراجعة الجبر الخطي', sub: '02 • LEC 2 (25 Qs)' },
-    { id: 'panel-mod3', title: 'المثلثات، العينات، والـ Aliasing', sub: '03 • LEC 4 (26 Qs)' },
+    { id: 'panel-mod3', title: 'المثلثات، العينات، والـ Aliasing', sub: '03 • LEC 3 (26 Qs)' },
     { id: 'panel-mod4', title: 'التحويلات المكانية والمصفوفات', sub: '04 • LEC 5 (15 Qs)' },
     { id: 'panel-review', title: 'المراجعة السريعة النهائية', sub: '05 • RAPID REVIEW' },
     { id: 'panel-practice', title: 'بنك الأسئلة الكامل (96 سؤال)', sub: '06 • FULL PRACTICE' }
@@ -1601,7 +1601,7 @@
         num: '03',
         panel: 'panel-mod3',
         title: 'الوحدة 03 — رسم المثلثات وأخذ العينات',
-        meta: 'LECTURE 4 (SLIDES 1–79) • 26 TEST BANK Qs',
+        meta: 'LECTURE 3 (SLIDES 1–79) • 26 TEST BANK Qs',
         sub: 'مراحل الرسم الستة، التغطية والحجب، مركز البيكسل وقاعدة Top-Left، الترددات والـ Aliasing.'
       },
       {
