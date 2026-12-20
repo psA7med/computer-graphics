@@ -1359,7 +1359,7 @@
   window.CG_TEST_BANK = CG_TEST_BANK;
 
   /* -------------------------------------------------------------------------
-     3. SMOOTH MULTI-WAVE NON-BLOCKING THEME ENGINE
+     3. SMOOTH OUTWARD MULTI-WAVE NON-BLOCKING THEME ENGINE
      ------------------------------------------------------------------------- */
   function getSavedTheme() {
     try {
@@ -1377,54 +1377,84 @@
     });
   }
 
-  let waveTimer = null;
+  let currentTargetTheme = null;
+  let waveSeq = 0;
+  const activeWaves = [];
+
+  function syncWaveScroll() {
+    if (!activeWaves.length) return;
+    const sy = -window.scrollY;
+    for (let i = 0; i < activeWaves.length; i++) {
+      activeWaves[i].inner.style.transform = `translateY(${sy}px)`;
+    }
+  }
+
   function toggleThemeSmooth(btn) {
     const html = document.documentElement;
-    const current = html.getAttribute('data-theme') || 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
+    const baseTheme = currentTargetTheme || html.getAttribute('data-theme') || 'light';
+    const next = baseTheme === 'dark' ? 'light' : 'dark';
+    currentTargetTheme = next;
+
+    try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+    applyThemeIcons(next);
 
     const root = document.querySelector('.page-root');
+    if (!root || typeof Element.prototype.animate !== 'function') {
+      html.setAttribute('data-theme', next);
+      return;
+    }
+
     const rect = btn ? btn.getBoundingClientRect() : { left: window.innerWidth / 2, top: 24, width: 0, height: 0 };
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const maxR = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy)) + 40;
+    const maxR = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy)) + 48;
 
-    if (root) {
-      const layer = document.createElement('div');
-      layer.className = 'theme-wave-layer';
-      layer.setAttribute('data-theme', current);
-      layer.style.left = '0';
-      layer.style.right = '0';
-      layer.style.clipPath = `circle(${maxR}px at ${cx}px ${cy}px)`;
+    const layer = document.createElement('div');
+    layer.className = 'theme-wave-layer';
+    layer.setAttribute('data-theme', next);
+    layer.style.left = '0';
+    layer.style.right = '0';
+    layer.style.zIndex = String(9990 + (++waveSeq));
+    layer.style.clipPath = `circle(0px at ${cx}px ${cy}px)`;
 
-      const inner = document.createElement('div');
-      inner.className = 'theme-wave-inner';
-      inner.style.transform = `translateY(${-window.scrollY}px)`;
-      inner.innerHTML = root.innerHTML;
-      layer.appendChild(inner);
-      document.body.appendChild(layer);
+    const inner = document.createElement('div');
+    inner.className = 'theme-wave-inner';
+    inner.style.transform = `translateY(${-window.scrollY}px)`;
+    inner.innerHTML = root.innerHTML;
+    inner.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    inner.querySelectorAll('[data-theme-toggle]').forEach((b) => {
+      b.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
 
+    layer.appendChild(inner);
+    document.body.appendChild(layer);
+
+    const entry = { layer, inner, theme: next, seq: waveSeq };
+    activeWaves.push(entry);
+
+    const anim = layer.animate(
+      [
+        { clipPath: `circle(0px at ${cx}px ${cy}px)` },
+        { clipPath: `circle(${maxR}px at ${cx}px ${cy}px)` }
+      ],
+      { duration: 620, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+    );
+
+    anim.onfinish = () => {
       html.classList.add('theme-snap');
-      html.setAttribute('data-theme', next);
-      applyThemeIcons(next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
-
-      const anim = layer.animate(
-        [
-          { clipPath: `circle(${maxR}px at ${cx}px ${cy}px)` },
-          { clipPath: `circle(0px at ${cx}px ${cy}px)` }
-        ],
-        { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-      );
-      anim.onfinish = () => { layer.remove(); };
-
-      clearTimeout(waveTimer);
-      waveTimer = setTimeout(() => { html.classList.remove('theme-snap'); }, 80);
-    } else {
-      html.setAttribute('data-theme', next);
-      applyThemeIcons(next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
-    }
+      html.setAttribute('data-theme', entry.theme);
+      for (let i = activeWaves.length - 1; i >= 0; i--) {
+        if (activeWaves[i].seq <= entry.seq) {
+          activeWaves[i].layer.remove();
+          activeWaves.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          html.classList.remove('theme-snap');
+        });
+      });
+    };
   }
 
   /* -------------------------------------------------------------------------
@@ -1485,37 +1515,37 @@
       {
         num: '01',
         panel: 'panel-mod1',
-        title: 'المحاضرة 1 — مدخل الجرافيكس، الإسقاط، ورسم الخطوط',
-        meta: 'LEC 1 (SLIDES 1–55) • 30 TEST BANK Qs',
-        sub: 'تعريف الجرافيكس، Modeling vs Rendering، المكعب وإسقاط الـ Pinhole (خطوتين)، البيكسل، قاعدة الماسة، والـ Incremental Line Loop.'
+        title: 'الوحدة 01 — مقدمة الجرافيكس والإسقاط ورسم الخطوط',
+        meta: 'LECTURE 1 (SLIDES 1–55) • 30 TEST BANK Qs',
+        sub: 'تعريف الجرافيكس، الفرق بين النمذجة والرندر، إسقاط الكاميرا، ورسم الخطوط على البيكسلات.'
       },
       {
         num: '02',
         panel: 'panel-mod2',
-        title: 'المحاضرة 2 — مراجعة الجبر الخطي للجرافيكس',
-        meta: 'LEC 2 (SLIDES 1–61) • 25 TEST BANK Qs',
-        sub: 'المتجهات، Polar vs Cartesian، الدوال كمتجهات، الـ Norm و L²، الـ Inner Product، الدوال الخطية مقابل Affine، الـ Orthonormal Basis، Gram-Schmidt و Fourier.'
+        title: 'الوحدة 02 — مراجعة الجبر الخطي',
+        meta: 'LECTURE 2 (SLIDES 1–61) • 25 TEST BANK Qs',
+        sub: 'المتجهات، الطول، الضرب الداخلي، الدوال الخطية، والأساس المتعامد المعياري.'
       },
       {
         num: '03',
         panel: 'panel-mod3',
-        title: 'المحاضرة 4 — رسم المثلثات، الـ Sampling، والـ Aliasing',
-        meta: 'LEC 4 / CH. 3 (SLIDES 1–79) • 26 TEST BANK Qs',
-        sub: 'Rasterization vs Ray Tracing، الـ 6 مراحل للـ Pipeline، Coverage vs Occlusion، مركز البيكسل و Top-Left Rule، الترددات والـ Aliasing و Nyquist والـ Tiled Traversal.'
+        title: 'الوحدة 03 — رسم المثلثات وأخذ العينات',
+        meta: 'LECTURE 4 (SLIDES 1–79) • 26 TEST BANK Qs',
+        sub: 'مراحل الرسم الستة، التغطية والحجب، مركز البيكسل وقاعدة Top-Left، الترددات والـ Aliasing.'
       },
       {
         num: '04',
         panel: 'panel-mod4',
-        title: 'المحاضرة 5 — التحويلات المكانية والمصفوفات (سلايد 1–16 فقط)',
-        meta: 'LEC 5 (SLIDES 1–16 ONLY) • 15 TEST BANK Qs',
-        sub: 'استخدامات التحويلات، الثوابت (Invariants)، دوران 2D و 3D، Rᵀ=R⁻¹، والانعكاس وإشارة det(Q) — وسلايدات 17–24 غير مقررة.'
+        title: 'الوحدة 04 — التحويلات المكانية (سلايد 1–16 فقط)',
+        meta: 'CHAPTER 5 (SLIDES 1–16 ONLY) • 15 TEST BANK Qs',
+        sub: 'التحويلات الخطية، الإزاحة، مصفوفات الدوران في 2D و 3D، والانعكاس وإشارة المحدد.'
       },
       {
         num: '05',
         panel: 'panel-review',
-        title: 'المراجعة السريعة النهائية ليلة الامتحان',
-        meta: 'STAGE 5 • FORMULAS, DISTINCTIONS & CLUES',
-        sub: 'كل القوانين، المقارنات الحاسمة (عدم اللخبطة)، الترتيبات الإجبارية، وجدول الكلمات المفتاحية → المفهوم.'
+        title: 'المراجعة السريعة ليلة الامتحان',
+        meta: 'RAPID REVIEW • FORMULAS &amp; DISTINCTIONS',
+        sub: 'القوانين المختصرة، الفروقات السريعة، الترتيبات الإجبارية، وكلمات لقط الإجابة.'
       }
     ];
 
@@ -1960,8 +1990,8 @@
       backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     }
 
-    window.addEventListener('scroll', updateReadProgress, { passive: true });
-    window.addEventListener('resize', updateReadProgress, { passive: true });
+    window.addEventListener('scroll', () => { updateReadProgress(); syncWaveScroll(); }, { passive: true });
+    window.addEventListener('resize', () => { updateReadProgress(); syncWaveScroll(); }, { passive: true });
 
     buildRoadmap();
     loadProgress();
