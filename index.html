@@ -503,43 +503,47 @@
       align-items: center;
     }
 
-    /* About Ahmed Ali — Kinetic Editorial Typography & Tasteful Gazette Motion */
-    @keyframes cgLetterIn {
-      0% { opacity: 0; transform: translateY(16px) rotate(-3deg); }
-      100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    /* About Ahmed Ali — 60fps GPU-Composited Silky Editorial Animations */
+    @keyframes cgNameReveal {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0); letter-spacing: 0.08em; }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); letter-spacing: -0.015em; }
     }
-    @keyframes cgLetterBreathe {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
+    @keyframes cgInkShimmer {
+      0% { background-position: 120% 50%; }
+      100% { background-position: -120% 50%; }
     }
     @keyframes cgRuleExpand {
-      0% { transform: scaleX(0); opacity: 0.2; }
+      0% { transform: scaleX(0); opacity: 0; }
       100% { transform: scaleX(1); opacity: 1; }
     }
-    @keyframes cgOrbitSpin {
+    @keyframes cgRuleGlide {
+      0% { transform: translate3d(-100%, 0, 0); }
+      100% { transform: translate3d(420%, 0, 0); }
+    }
+    @keyframes cgOrbitSmooth {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
     @keyframes cgSparkFly {
-      0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+      0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.5); }
       25% { opacity: 1; }
-      100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -44px)) scale(1.15); }
+      100% { opacity: 0; transform: translate3d(var(--dx, 0px), var(--dy, -44px), 0) scale(1.15); }
     }
     @keyframes cgFlyOut {
-      0% { transform: translate(0, 0) scale(1); opacity: 1; }
-      45% { transform: translate(-10px, -10px) scale(1.2); opacity: 1; }
-      100% { transform: translate(-26px, -22px) scale(0.6); opacity: 0; }
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+      45% { transform: translate3d(-10px, -10px, 0) scale(1.18); opacity: 1; }
+      100% { transform: translate3d(-26px, -22px, 0) scale(0.6); opacity: 0; }
     }
     @keyframes cgShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-6px, 0, 0); }
+      40% { transform: translate3d(6px, 0, 0); }
+      60% { transform: translate3d(-4px, 0, 0); }
+      80% { transform: translate3d(4px, 0, 0); }
     }
     @keyframes cgBtnShine {
-      0% { transform: translateX(120%); }
-      100% { transform: translateX(-140%); }
+      0% { transform: translate3d(120%, 0, 0); }
+      100% { transform: translate3d(-140%, 0, 0); }
     }
 
     .cg-about-hero {
@@ -549,87 +553,89 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
-      padding: 36px 20px 32px;
+      gap: 14px;
+      padding: 40px 22px 34px;
       border: 2px solid var(--border-main);
       background: var(--secondary-45);
       box-shadow: var(--frame-shadow);
       margin-bottom: var(--sp-4);
       isolation: isolate;
     }
-    .cg-about-orbit {
+    .cg-about-orbit-svg {
       position: absolute;
-      width: 260px;
-      height: 260px;
-      border: 1.5px dashed var(--ink-20);
-      border-radius: 50%;
+      width: 280px;
+      height: 280px;
       top: 50%;
       left: 50%;
-      margin-top: -130px;
-      margin-left: -130px;
+      margin-top: -140px;
+      margin-left: -140px;
       z-index: 0;
       pointer-events: none;
-      animation: cgOrbitSpin 26s linear infinite;
+      will-change: transform;
+      animation: cgOrbitSmooth 34s linear infinite;
     }
-    .cg-about-orbit::before,
-    .cg-about-orbit::after {
-      content: "✦";
-      position: absolute;
-      font-size: 0.9rem;
-      color: var(--primary);
-      opacity: 0.7;
-    }
-    .cg-about-orbit::before { top: -10px; left: 50%; transform: translateX(-50%); }
-    .cg-about-orbit::after { bottom: -10px; left: 50%; transform: translateX(-50%); }
-
     .cg-about-kicker {
       position: relative;
       z-index: 1;
       font-family: var(--font-meta);
       font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       color: var(--primary);
       direction: ltr;
     }
-    .cg-about-name-en {
+    .cg-about-name-wrap {
       position: relative;
       z-index: 1;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cg-about-name-wrap:hover {
+      transform: translate3d(0, -3px, 0);
+    }
+    .cg-about-name-en {
       margin: 0;
       font-family: var(--font-en);
-      font-size: clamp(2.3rem, 6.2vw, 3.85rem);
+      font-size: clamp(2.4rem, 6.2vw, 3.9rem);
       font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      color: var(--ink);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
       direction: ltr;
       unicode-bidi: isolate;
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      cursor: default;
-    }
-    .cg-about-name-en .ch {
-      display: inline-block;
+      color: var(--ink);
+      background: linear-gradient(
+        105deg,
+        var(--ink) 0%,
+        var(--ink) 38%,
+        var(--primary) 50%,
+        var(--ink) 62%,
+        var(--ink) 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
       animation:
-        cgLetterIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
-        cgLetterBreathe 3.2s ease-in-out infinite;
-      animation-delay: calc(var(--i) * 55ms), calc(0.6s + var(--i) * 110ms);
-      transition: color 0.18s ease, transform 0.18s ease;
+        cgNameReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both,
+        cgInkShimmer 5.2s ease-in-out 0.9s infinite;
     }
-    .cg-about-name-en .ch:hover {
-      color: var(--primary);
-      transform: translateY(-7px) scale(1.12);
-    }
-    .cg-about-name-en .ch.sp { width: 0.34em; animation: none; }
     .cg-about-rule {
       position: relative;
       z-index: 1;
-      width: min(220px, 65%);
+      width: min(230px, 68%);
       height: 3px;
-      background: var(--primary);
+      background: var(--ink-20);
+      overflow: hidden;
       transform-origin: center;
-      animation: cgRuleExpand 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+      animation: cgRuleExpand 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    }
+    .cg-about-rule::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 34%;
+      background: var(--primary);
+      will-change: transform;
+      animation: cgRuleGlide 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
     .cg-about-dua-inline {
       position: relative;
@@ -2189,13 +2195,17 @@
         <section id="panel-about" class="view-panel">
           <div class="workspace">
             <div class="reading-column">
-              <!-- Minimal Kinetic Hero: Animated English Name + Dua Only -->
+              <!-- Minimal Smooth Hero: Silky Animated English Name + Dua Only -->
               <div class="cg-about-hero">
-                <div class="cg-about-orbit" aria-hidden="true"></div>
+                <svg class="cg-about-orbit-svg" viewBox="0 0 280 280" aria-hidden="true">
+                  <circle cx="140" cy="140" r="126" fill="none" stroke="var(--ink)" stroke-opacity="0.14" stroke-width="1.2"/>
+                  <circle cx="140" cy="14" r="4" fill="var(--primary)" fill-opacity="0.72"/>
+                  <circle cx="140" cy="266" r="4" fill="var(--primary)" fill-opacity="0.72"/>
+                </svg>
                 <span class="cg-about-kicker">BUILT FOR CLASSMATES • BY</span>
-                <h2 class="cg-about-name-en" aria-label="Ahmed Ali">
-                  <span class="ch" style="--i:0">A</span><span class="ch" style="--i:1">h</span><span class="ch" style="--i:2">m</span><span class="ch" style="--i:3">e</span><span class="ch" style="--i:4">d</span><span class="ch sp">&nbsp;</span><span class="ch" style="--i:5">A</span><span class="ch" style="--i:6">l</span><span class="ch" style="--i:7">i</span>
-                </h2>
+                <div class="cg-about-name-wrap">
+                  <h2 class="cg-about-name-en">Ahmed Ali</h2>
+                </div>
                 <div class="cg-about-rule" aria-hidden="true"></div>
 
                 <p class="cg-about-dua-inline">
