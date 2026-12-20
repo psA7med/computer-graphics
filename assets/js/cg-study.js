@@ -1359,100 +1359,171 @@
   window.CG_TEST_BANK = CG_TEST_BANK;
 
   /* -------------------------------------------------------------------------
-     3. SMOOTH OUTWARD MULTI-WAVE NON-BLOCKING THEME ENGINE
+     3. SMOOTH OUTWARD MULTI-WAVE NON-BLOCKING THEME ENGINE (1050ms)
+     Sibling-isolated data-theme on #page-root & .theme-wave-layer so dark/light
+     rules NEVER bleed across themes during transition.
      ------------------------------------------------------------------------- */
+  let currentTheme = 'light';
+  let activeWaves = [];
+  let waveZ = 9990;
+
   function getSavedTheme() {
     try {
-      return localStorage.getItem(THEME_KEY) || 'light';
+      const saved = localStorage.getItem(THEME_KEY);
+      return (saved === 'dark' || saved === 'light') ? saved : 'light';
     } catch (_) {
       return 'light';
     }
   }
 
-  function applyThemeIcons(theme) {
-    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+  function applyThemeIcons(theme, scopeEl) {
+    const root = scopeEl || document;
+    root.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('aria-label', theme === 'dark' ? 'التبديل للوضع النهاري' : 'التبديل للوضع الليلي');
       btn.setAttribute('title', theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي');
     });
   }
 
-  let currentTargetTheme = null;
-  let waveSeq = 0;
-  const activeWaves = [];
+  function applyBaseTheme(theme) {
+    const isDark = theme === 'dark';
+    const t = isDark ? 'dark' : 'light';
+    const pageRoot = document.getElementById('page-root');
+    const progBar = document.getElementById('cg-read-progress');
+    const backBtn = document.getElementById('cg-back-top');
+
+    // Keep html clean (no data-theme on html so dark ancestor never bleeds into light wave!)
+    document.documentElement.removeAttribute('data-theme');
+    document.documentElement.style.backgroundColor = isDark ? '#241612' : '#f9f4f1';
+    document.body.style.backgroundColor = isDark ? '#241612' : '#f9f4f1';
+
+    if (pageRoot) {
+      pageRoot.classList.add('theme-snap');
+      pageRoot.setAttribute('data-theme', t);
+    }
+    if (progBar) progBar.setAttribute('data-theme', t);
+    if (backBtn) backBtn.setAttribute('data-theme', t);
+
+    applyThemeIcons(t);
+
+    if (pageRoot) {
+      void pageRoot.offsetWidth;
+      pageRoot.classList.remove('theme-snap');
+    }
+  }
+
+  function flushWaves() {
+    if (!activeWaves.length) return;
+    activeWaves.forEach((w) => {
+      try { w.anim.cancel(); } catch (_) {}
+      w.layer.remove();
+    });
+    activeWaves = [];
+    applyBaseTheme(currentTheme);
+  }
 
   function syncWaveScroll() {
-    if (!activeWaves.length) return;
-    const sy = -window.scrollY;
+    const pageRoot = document.getElementById('page-root');
+    if (!activeWaves.length || !pageRoot) return;
+    const top = pageRoot.getBoundingClientRect().top;
     for (let i = 0; i < activeWaves.length; i++) {
-      activeWaves[i].inner.style.transform = `translateY(${sy}px)`;
+      activeWaves[i].inner.style.transform = `translateY(${top}px)`;
     }
   }
 
   function toggleThemeSmooth(btn) {
-    const html = document.documentElement;
-    const baseTheme = currentTargetTheme || html.getAttribute('data-theme') || 'light';
-    const next = baseTheme === 'dark' ? 'light' : 'dark';
-    currentTargetTheme = next;
+    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    currentTheme = nextTheme;
+    try { localStorage.setItem(THEME_KEY, nextTheme); } catch (_) {}
 
-    try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
-    applyThemeIcons(next);
-
-    const root = document.querySelector('.page-root');
-    if (!root || typeof Element.prototype.animate !== 'function') {
-      html.setAttribute('data-theme', next);
+    const pageRoot = document.getElementById('page-root');
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !pageRoot || typeof Element.prototype.animate !== 'function') {
+      flushWaves();
+      applyBaseTheme(nextTheme);
       return;
     }
 
-    const rect = btn ? btn.getBoundingClientRect() : { left: window.innerWidth / 2, top: 24, width: 0, height: 0 };
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const maxR = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy)) + 48;
+    const rootRect = pageRoot.getBoundingClientRect();
+    const btnRect = btn ? btn.getBoundingClientRect() : null;
+    const cx = (btnRect ? btnRect.left + btnRect.width / 2 : window.innerWidth / 2) - rootRect.left;
+    const cy = btnRect ? btnRect.top + btnRect.height / 2 : 24;
+    const endRadius = Math.hypot(
+      Math.max(cx, rootRect.width - cx),
+      Math.max(cy, window.innerHeight - cy)
+    ) + 24;
+
+    const realSidebar = pageRoot.querySelector('.view-panel.active .editorial-sidebar');
+    const realSidebarTop = realSidebar ? realSidebar.getBoundingClientRect().top : null;
+
+    const clone = pageRoot.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.removeAttribute('data-theme');
+    clone.className = 'theme-wave-inner';
+    clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+
+    // Preserve live form fields inside clone
+    const realFields = pageRoot.querySelectorAll('input, textarea, select');
+    const cloneFields = clone.querySelectorAll('input, textarea, select');
+    for (let i = 0; i < realFields.length; i++) {
+      if (!cloneFields[i]) continue;
+      if (realFields[i].type === 'checkbox') cloneFields[i].checked = realFields[i].checked;
+      else cloneFields[i].value = realFields[i].value;
+    }
+
+    applyThemeIcons(nextTheme, clone);
+    applyThemeIcons(nextTheme);
 
     const layer = document.createElement('div');
     layer.className = 'theme-wave-layer';
-    layer.setAttribute('data-theme', next);
-    layer.style.left = '0';
-    layer.style.right = '0';
-    layer.style.zIndex = String(9990 + (++waveSeq));
+    layer.setAttribute('data-theme', nextTheme);
+    layer.style.left = rootRect.left + 'px';
+    layer.style.width = rootRect.width + 'px';
+    layer.style.zIndex = String(++waveZ);
     layer.style.clipPath = `circle(0px at ${cx}px ${cy}px)`;
-
-    const inner = document.createElement('div');
-    inner.className = 'theme-wave-inner';
-    inner.style.transform = `translateY(${-window.scrollY}px)`;
-    inner.innerHTML = root.innerHTML;
-    inner.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-    inner.querySelectorAll('[data-theme-toggle]').forEach((b) => {
-      b.textContent = next === 'dark' ? '☀️' : '🌙';
-    });
-
-    layer.appendChild(inner);
+    clone.style.transform = `translateY(${rootRect.top}px)`;
+    layer.appendChild(clone);
     document.body.appendChild(layer);
 
-    const entry = { layer, inner, theme: next, seq: waveSeq };
-    activeWaves.push(entry);
+    if (realSidebarTop !== null) {
+      const cloneSidebar = clone.querySelector('.view-panel.active .editorial-sidebar');
+      if (cloneSidebar) {
+        const delta = realSidebarTop - cloneSidebar.getBoundingClientRect().top;
+        if (Math.abs(delta) > 0.5) {
+          cloneSidebar.style.transform = `translateY(${delta}px)`;
+        }
+      }
+    }
+
+    if (activeWaves.length >= 6) {
+      const oldest = activeWaves.shift();
+      try { oldest.anim.cancel(); } catch (_) {}
+      oldest.layer.remove();
+    }
 
     const anim = layer.animate(
       [
         { clipPath: `circle(0px at ${cx}px ${cy}px)` },
-        { clipPath: `circle(${maxR}px at ${cx}px ${cy}px)` }
+        { clipPath: `circle(${endRadius}px at ${cx}px ${cy}px)` }
       ],
-      { duration: 620, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      {
+        duration: 1050,
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        fill: 'forwards'
+      }
     );
 
+    const waveObj = { layer, inner: clone, theme: nextTheme, anim };
+    activeWaves.push(waveObj);
+
     anim.onfinish = () => {
-      html.classList.add('theme-snap');
-      html.setAttribute('data-theme', entry.theme);
-      for (let i = activeWaves.length - 1; i >= 0; i--) {
-        if (activeWaves[i].seq <= entry.seq) {
-          activeWaves[i].layer.remove();
-          activeWaves.splice(i, 1);
-        }
-      }
+      const idx = activeWaves.indexOf(waveObj);
+      if (idx === -1) return;
+      applyBaseTheme(waveObj.theme);
+      const toRemove = activeWaves.splice(0, idx + 1);
+      applyThemeIcons(currentTheme);
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          html.classList.remove('theme-snap');
-        });
+        toRemove.forEach((w) => w.layer.remove());
       });
     };
   }
@@ -1665,9 +1736,9 @@
       const pct = s.total ? Math.round((s.answered / s.total) * 100) : 0;
       const acc = s.answered ? Math.round((s.correct / s.answered) * 100) : 0;
       barEl.innerHTML = `
-        <div class="progress-label">
-          <span>PROGRESS: ${s.answered} / ${s.total} (${pct}%)</span>
-          <span>SCORE: ${s.correct} / ${s.answered} (${acc}%)</span>
+        <div class="cg-prog-row">
+          <span>تم حل <strong>${s.answered}</strong> من <strong>${s.total}</strong> (${pct}%)</span>
+          <span>الإجابات الصحيحة: <strong>${s.correct}</strong> (${acc}%)</span>
         </div>
         <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       `;
@@ -1824,7 +1895,7 @@
 
     const filtered = CG_TEST_BANK.filter(matchesFilters);
     if (countEl) {
-      countEl.textContent = `SHOWING ${filtered.length} OF ${CG_TEST_BANK.length} VERBATIM QUESTIONS`;
+      countEl.textContent = `المعروض الآن: ${filtered.length} من ${CG_TEST_BANK.length} سؤالاً`;
     }
     renderJumpGrid(filtered);
 
@@ -1912,6 +1983,18 @@
       });
     });
 
+    const filterSelect = document.getElementById('cg-quick-filter');
+    if (filterSelect) {
+      filterSelect.addEventListener('change', () => {
+        const val = filterSelect.value;
+        state.filterType = 'all';
+        state.filterStatus = 'all';
+        if (val === 'MCQ' || val === 'TF') state.filterType = val;
+        else if (val === 'unanswered' || val === 'wrong') state.filterStatus = val;
+        renderPracticeList();
+      });
+    }
+
     const searchInput = document.getElementById('cg-practice-search');
     if (searchInput) {
       searchInput.addEventListener('input', () => {
@@ -1951,7 +2034,103 @@
   }
 
   /* -------------------------------------------------------------------------
-     6. READING PROGRESS BAR & BACK TO TOP
+     6. ABOUT AHMED ALI: AMEEN INTERACTION & ANIMATED WHATSAPP FEEDBACK
+     ------------------------------------------------------------------------- */
+  function bindAboutPage() {
+    // Ameen subtle celebration interaction
+    const ameenBtn = document.getElementById('cg-ameen-btn');
+    const ameenReply = document.getElementById('cg-ameen-reply');
+    if (ameenBtn) {
+      ameenBtn.addEventListener('click', () => {
+        ameenBtn.classList.remove('is-popped');
+        void ameenBtn.offsetWidth;
+        ameenBtn.classList.add('is-popped');
+        ameenBtn.textContent = 'آمين يا رب ✦';
+        if (ameenReply) {
+          ameenReply.textContent = 'آمين يا رب العالمين.. ربنا يوفقك ويفتحها عليك ويجعل الامتحان سهل وبسيط!';
+          ameenReply.classList.add('visible');
+        }
+        // Spawn 6 lightweight floating Gazette stars
+        const burst = document.getElementById('cg-ameen-burst');
+        if (burst) {
+          burst.innerHTML = '';
+          for (let i = 0; i < 6; i++) {
+            const sp = document.createElement('span');
+            sp.className = 'cg-spark';
+            sp.textContent = i % 2 === 0 ? '✦' : '★';
+            sp.style.setProperty('--dx', ((i - 2.5) * 28) + 'px');
+            sp.style.setProperty('--dy', (-38 - (i % 3) * 18) + 'px');
+            burst.appendChild(sp);
+          }
+        }
+      });
+    }
+
+    // Category chips
+    let selectedTopic = 'تعديل في الشرح';
+    document.querySelectorAll('[data-wa-topic]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        selectedTopic = chip.getAttribute('data-wa-topic');
+        document.querySelectorAll('[data-wa-topic]').forEach((c) => c.classList.toggle('active', c === chip));
+      });
+    });
+
+    // Animated WhatsApp Send -> 01212173938 (Egypt +20 -> 201212173938)
+    const waForm = document.getElementById('cg-wa-form');
+    const waMsg = document.getElementById('cg-wa-message');
+    const waMeta = document.getElementById('cg-wa-meta');
+    const waBtn = document.getElementById('cg-wa-send-btn');
+    const waStatus = document.getElementById('cg-wa-status');
+
+    if (waForm && waMsg && waBtn) {
+      waForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = waMsg.value.trim();
+        if (!text) {
+          waMsg.classList.remove('is-shake');
+          void waMsg.offsetWidth;
+          waMsg.classList.add('is-shake');
+          waMsg.focus();
+          if (waStatus) {
+            waStatus.textContent = 'اكتب رسالتك أو التعديل الأول علشان نجهّزها على واتساب.';
+            waStatus.className = 'cg-wa-status show is-warn';
+          }
+          return;
+        }
+
+        const extra = waMeta ? waMeta.value.trim() : '';
+        const lines = [
+          'السلام عليكم يا أحمد، بخصوص موقع مراجعة Computer Graphics:',
+          `• النوع: ${selectedTopic}`
+        ];
+        if (extra) lines.push(`• الاسم / رقم السؤال: ${extra}`);
+        lines.push(`• التفاصيل: ${text}`);
+        const waUrl = 'https://wa.me/201212173938?text=' + encodeURIComponent(lines.join('\n'));
+
+        // Trigger button launch animation first, then open WhatsApp smoothly
+        waBtn.classList.remove('is-sending');
+        void waBtn.offsetWidth;
+        waBtn.classList.add('is-sending');
+        const labelEl = waBtn.querySelector('.cg-wa-btn-label');
+        if (labelEl) labelEl.textContent = 'جاري فتح واتساب... ✓';
+        if (waStatus) {
+          waStatus.textContent = 'تم تجهيز رسالتك! هيفتح شات الواتساب مع أحمد حالاً...';
+          waStatus.className = 'cg-wa-status show is-ok';
+        }
+
+        setTimeout(() => {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+          setTimeout(() => {
+            waBtn.classList.remove('is-sending');
+            if (labelEl) labelEl.textContent = 'إرسال إلى واتساب';
+          }, 900);
+        }, 620);
+      });
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+     7. READING PROGRESS BAR & BACK TO TOP
      ------------------------------------------------------------------------- */
   function updateReadProgress() {
     const fill = document.getElementById('cg-read-progress-fill');
@@ -1968,12 +2147,11 @@
   }
 
   /* -------------------------------------------------------------------------
-     7. BOOTSTRAP ON DOM READY
+     8. BOOTSTRAP ON DOM READY
      ------------------------------------------------------------------------- */
   function init() {
-    const savedTheme = getSavedTheme();
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    applyThemeIcons(savedTheme);
+    currentTheme = getSavedTheme();
+    applyBaseTheme(currentTheme);
 
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       btn.addEventListener('click', () => toggleThemeSmooth(btn));
@@ -1981,6 +2159,7 @@
 
     document.querySelectorAll('.nav-tab[data-target]').forEach((tab) => {
       tab.addEventListener('click', () => {
+        flushWaves();
         activateTab(tab.getAttribute('data-target'), null, true);
       });
     });
@@ -1991,11 +2170,12 @@
     }
 
     window.addEventListener('scroll', () => { updateReadProgress(); syncWaveScroll(); }, { passive: true });
-    window.addEventListener('resize', () => { updateReadProgress(); syncWaveScroll(); }, { passive: true });
+    window.addEventListener('resize', () => { flushWaves(); updateReadProgress(); }, { passive: true });
 
     buildRoadmap();
     loadProgress();
     bindPracticeEvents();
+    bindAboutPage();
     renderPracticeList();
     updateGlobalScoreCounters();
 

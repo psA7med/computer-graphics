@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Computer Graphics — Final Exam Master Study Reference</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
-  <!-- Zero-Flash Theme Boot -->
+  <!-- Zero-Flash Background Boot (Sibling-Safe Theme Isolation) -->
   <script>
     (function () {
       try {
         var t = localStorage.getItem('cg_gazette_theme_v1');
-        if (t === 'dark' || t === 'light') {
-          document.documentElement.setAttribute('data-theme', t);
+        if (t === 'dark') {
+          document.documentElement.style.backgroundColor = '#241612';
         }
       } catch (e) {}
     })();
@@ -81,7 +81,7 @@
       .top-utility-title { text-align: left; font-size: 0.78rem; }
     }
 
-    /* 7-Tab Responsive Grid (Zero Orphan Cell on Mobile!) */
+    /* 8-Tab Perfectly Balanced Grid (2x4 mobile, 4x2 tablet & desktop — zero orphans!) */
     .cg-nav-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -92,17 +92,11 @@
       width: 100%;
     }
     @media (max-width: 719px) {
-      .cg-nav-grid .nav-tab:last-child { grid-column: 1 / -1; }
       .nav-tab { padding: 10px 12px; }
       .tab-title { font-size: 0.88rem; }
     }
     @media (min-width: 720px) {
       .cg-nav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .cg-nav-grid .nav-tab:last-child { grid-column: span 2; }
-    }
-    @media (min-width: 1160px) {
-      .cg-nav-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-      .cg-nav-grid .nav-tab:last-child { grid-column: auto; }
     }
 
     /* Strict BiDi Isolation — Clean English Terms & Math Without Visual Noise */
@@ -419,7 +413,7 @@
     }
     .cg-stat-lbl { font-size: 0.85rem; font-weight: 700; margin-top: 4px; }
 
-    /* Stage 6 Practice Engine Controls */
+    /* Stage 6 Simplified Practice Engine Controls */
     .cg-controls-panel {
       border: 2px solid var(--border-main);
       background: var(--surface);
@@ -428,23 +422,288 @@
       margin-bottom: var(--sp-4);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
-    .cg-filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .cg-prog-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ar);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .cg-filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .cg-filter-chip {
       appearance: none;
-      padding: 6px 11px;
+      padding: 7px 13px;
       border: 1.5px solid var(--border-main);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.1s ease;
+    }
+    .cg-filter-chip:hover { background: var(--secondary-45); transform: translateY(-1px); }
+    .cg-filter-chip.active { background: var(--primary); color: var(--on-primary); }
+    [data-theme="dark"] .cg-filter-chip.active { background: #93523b; color: #fdf7f3; }
+
+    .cg-search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 680px) {
+      .cg-search-row { grid-template-columns: minmax(0, 1fr) 230px; }
+    }
+    .cg-ar-input,
+    .cg-ar-select,
+    .cg-ar-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--border-main);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 0.95rem;
+      direction: rtl;
+      text-align: right;
+      border-radius: var(--radius);
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .cg-ar-input:focus,
+    .cg-ar-select:focus,
+    .cg-ar-textarea:focus {
+      outline: none;
+      background: var(--secondary-25);
+      border-color: var(--primary);
+    }
+    .cg-ar-textarea {
+      min-height: 118px;
+      resize: vertical;
+      line-height: 1.75;
+    }
+    .cg-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--ink-20);
+    }
+    .cg-actions-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* About Ahmed Ali Page + Tasteful Subtle Gazette Animations */
+    @keyframes cgFloatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes cgPulseHalo {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(175, 109, 85, 0.35), var(--frame-shadow-sm); }
+      50% { box-shadow: 0 0 0 7px rgba(175, 109, 85, 0), var(--frame-shadow-sm); }
+    }
+    @keyframes cgSparkFly {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -44px)) scale(1.15); }
+    }
+    @keyframes cgFlyOut {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      45% { transform: translate(-10px, -10px) scale(1.2); opacity: 1; }
+      100% { transform: translate(-26px, -22px) scale(0.6); opacity: 0; }
+    }
+    @keyframes cgShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    @keyframes cgBtnShine {
+      0% { transform: translateX(120%); }
+      100% { transform: translateX(-140%); }
+    }
+
+    .cg-about-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 28px 20px;
+      border: 2px solid var(--border-main);
+      background: var(--secondary-45);
+      box-shadow: var(--frame-shadow);
+      margin-bottom: var(--sp-4);
+    }
+    .cg-about-crest {
+      width: 78px;
+      height: 78px;
+      border: 2.5px solid var(--border-main);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      animation: cgFloatSlow 3.6s ease-in-out infinite, cgPulseHalo 3.6s ease-in-out infinite;
+    }
+    .cg-about-name {
+      margin: 0;
+      font-family: var(--font-ar);
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cg-about-role {
+      font-family: var(--font-meta);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      direction: ltr;
+    }
+    .cg-about-bio {
+      max-width: 60ch;
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--ink);
+    }
+
+    .cg-dua-card {
+      position: relative;
+      border: 2px solid var(--border-main);
+      border-inline-start: 6px solid var(--accent);
+      background: var(--accent-20);
+      padding: 20px 18px;
+      box-shadow: var(--frame-shadow);
+      margin-bottom: var(--sp-4);
+      text-align: center;
+    }
+    .cg-dua-text {
+      font-size: clamp(1.04rem, 2.2vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.95;
+      margin: 10px auto 16px;
+      max-width: 56ch;
+      color: var(--ink);
+    }
+    .cg-ameen-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .cg-ameen-btn {
+      appearance: none;
+      padding: 9px 24px;
+      border: 2px solid var(--border-main);
       background: var(--surface);
       color: var(--ink);
       font-family: var(--font-ar);
-      font-size: 0.84rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.14s ease;
+      box-shadow: var(--frame-shadow-sm);
+      transition: background 0.16s ease, transform 0.14s ease;
     }
-    .cg-filter-chip:hover { background: var(--secondary-45); }
-    .cg-filter-chip.active { background: var(--chrome-dark-bg); color: var(--chrome-dark-text); }
+    .cg-ameen-btn:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
+    [data-theme="dark"] .cg-ameen-btn:hover { background: #3c4424; color: #f5ece6; }
+    .cg-ameen-btn.is-popped { background: var(--primary); color: var(--on-primary); transform: scale(1.05); }
+    [data-theme="dark"] .cg-ameen-btn.is-popped { background: #93523b; color: #fdf7f3; }
+    .cg-ameen-burst {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      pointer-events: none;
+    }
+    .cg-spark {
+      position: absolute;
+      color: var(--primary);
+      font-size: 1rem;
+      font-weight: 700;
+      animation: cgSparkFly 0.85s ease-out forwards;
+    }
+    .cg-ameen-reply {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .cg-ameen-reply.visible { opacity: 1; transform: translateY(0); }
+
+    .cg-wa-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cg-ar-textarea.is-shake { animation: cgShake 0.36s ease; border-color: var(--primary); }
+    .cg-wa-btn {
+      position: relative;
+      overflow: hidden;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border: 2px solid var(--border-main);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--frame-shadow);
+      align-self: flex-start;
+      transition: transform 0.14s ease, filter 0.14s ease, background 0.18s ease;
+    }
+    .cg-wa-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .cg-wa-btn:active { transform: translateY(1px); }
+    [data-theme="dark"] .cg-wa-btn { background: #93523b; color: #fdf7f3; }
+    .cg-wa-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(249, 244, 241, 0.35) 50%, transparent 80%);
+      transform: translateX(120%);
+      pointer-events: none;
+    }
+    .cg-wa-btn.is-sending {
+      background: var(--accent);
+      color: var(--on-accent);
+      transform: scale(0.98);
+    }
+    [data-theme="dark"] .cg-wa-btn.is-sending { background: #3c4424; color: #f5ece6; }
+    .cg-wa-btn.is-sending::after { animation: cgBtnShine 0.58s ease forwards; }
+    .cg-wa-icon { display: inline-block; font-size: 1.15rem; transition: transform 0.2s ease; }
+    .cg-wa-btn.is-sending .cg-wa-icon { animation: cgFlyOut 0.56s ease forwards; }
+    .cg-wa-status {
+      display: none;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-main);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .cg-wa-status.show { display: block; }
+    .cg-wa-status.is-ok { background: var(--accent-35); }
+    .cg-wa-status.is-warn { background: var(--primary-16); }
 
     .cg-jump-grid { display: flex; flex-wrap: wrap; gap: 4px; direction: ltr; }
     .cg-jump-pill {
@@ -531,11 +790,12 @@
 </head>
 <body>
   <!-- Reading Progress Bar -->
-  <div class="vp-read-progress" aria-hidden="true">
+  <div id="cg-read-progress" class="vp-read-progress" aria-hidden="true">
     <div id="cg-read-progress-fill" class="vp-read-progress-fill"></div>
   </div>
 
-  <div class="page-root">
+  <div id="page-root" class="page-root" data-theme="light">
+    <script>(function(){try{if(localStorage.getItem('cg_gazette_theme_v1')==='dark'){document.getElementById('page-root').setAttribute('data-theme','dark');}}catch(e){}})();</script>
     <!-- Top Utility Bar -->
     <div class="gazette-shell-top">
       <div class="top-utility-bar">
@@ -557,11 +817,11 @@
 
     <!-- Main Gazette Shell -->
     <div class="gazette-shell">
-      <!-- 7-Section Navigation Strip -->
+      <!-- 8-Section Balanced Navigation Strip -->
       <nav id="main-nav-anchor" class="quick-links-wrap" aria-label="Study sections">
         <div class="quick-links-label">
           <span>FINAL EXAM STUDY FLOW</span>
-          <span class="font-ar">4 وحدات + مراجعة سريعة + 96 سؤالاً أصلياً</span>
+          <span class="font-ar">4 وحدات + مراجعة + 96 سؤالاً + تواصل</span>
         </div>
         <div class="cg-nav-grid" role="tablist">
           <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-target="panel-orientation">
@@ -608,10 +868,17 @@
           </button>
           <button type="button" class="nav-tab practice-tab" role="tab" aria-selected="false" data-target="panel-practice">
             <span>
-              <span class="tab-title">بنك الأسئلة الكامل (96)</span>
+              <span class="tab-title">بنك الأسئلة (96)</span>
               <span class="tab-sub">06 • TEST BANK</span>
             </span>
             <span class="tab-arrow">✓</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-target="panel-about">
+            <span>
+              <span class="tab-title">أحمد علي • تواصل</span>
+              <span class="tab-sub">ABOUT &amp; WHATSAPP</span>
+            </span>
+            <span class="tab-arrow">✦</span>
           </button>
         </div>
       </nav>
@@ -1826,45 +2093,41 @@
               <div class="cg-controls-panel">
                 <div id="practice-score-summary"></div>
 
-                <div>
-                  <div class="block-kicker" style="margin-bottom:5px;">FILTER BY MODULE</div>
-                  <div class="cg-filter-row">
-                    <button type="button" class="cg-filter-chip active" data-filter-mod="all">الكل (96)</button>
-                    <button type="button" class="cg-filter-chip" data-filter-mod="1">الوحدة 01 (30)</button>
-                    <button type="button" class="cg-filter-chip" data-filter-mod="2">الوحدة 02 (25)</button>
-                    <button type="button" class="cg-filter-chip" data-filter-mod="3">الوحدة 03 (26)</button>
-                    <button type="button" class="cg-filter-chip" data-filter-mod="4">شابتر 5 (15)</button>
-                  </div>
+                <!-- Single Clean Row for Modules -->
+                <div class="cg-filter-row" aria-label="تصفية حسب المحاضرة">
+                  <button type="button" class="cg-filter-chip active" data-filter-mod="all">الكل (96)</button>
+                  <button type="button" class="cg-filter-chip" data-filter-mod="1">محاضرة 1 (30)</button>
+                  <button type="button" class="cg-filter-chip" data-filter-mod="2">محاضرة 2 (25)</button>
+                  <button type="button" class="cg-filter-chip" data-filter-mod="3">محاضرة 4 (26)</button>
+                  <button type="button" class="cg-filter-chip" data-filter-mod="4">شابتر 5 (15)</button>
                 </div>
 
-                <div class="cg-filter-row" style="justify-content:space-between;">
-                  <div class="cg-filter-row">
-                    <button type="button" class="cg-filter-chip active" data-filter-type="all">كل الأنواع</button>
-                    <button type="button" class="cg-filter-chip" data-filter-type="MCQ">MCQ (83)</button>
-                    <button type="button" class="cg-filter-chip" data-filter-type="TF">True / False (13)</button>
-                  </div>
-                  <div class="cg-filter-row">
-                    <button type="button" class="cg-filter-chip active" data-filter-status="all">الكل</button>
-                    <button type="button" class="cg-filter-chip" data-filter-status="unanswered">لم يُحل بعد</button>
-                    <button type="button" class="cg-filter-chip" data-filter-status="wrong">إجاباتي الخاطئة</button>
-                  </div>
+                <!-- Clean RTL Search + 1 Simple Dropdown Filter -->
+                <div class="cg-search-row">
+                  <input id="cg-practice-search" type="search" class="cg-ar-input" placeholder="ابحث برقم السؤال (مثل Q51) أو بأي كلمة في السؤال...">
+                  <select id="cg-quick-filter" class="cg-ar-select" aria-label="تصفية إضافية">
+                    <option value="all">كل الأسئلة (96)</option>
+                    <option value="MCQ">اختيار من متعدد فقط (83)</option>
+                    <option value="TF">صح وخطأ فقط (13)</option>
+                    <option value="unanswered">الأسئلة غير المحلولة</option>
+                    <option value="wrong">إجاباتي الخاطئة فقط</option>
+                  </select>
                 </div>
 
-                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-                  <input id="cg-practice-search" type="search" class="search-input" style="flex:1 1 240px;" placeholder="ابحث برقم السؤال (Q51) أو كلمة إنجليزية (aliasing, pinhole, det)...">
-                  <button type="button" id="cg-reveal-visible" class="btn-editorial">إظهار الظاهر</button>
-                  <button type="button" id="cg-hide-visible" class="btn-editorial">إخفاء الكل</button>
-                  <button type="button" id="cg-reset-progress" class="btn-editorial primary">تصفير المحاولات</button>
-                </div>
-
-                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
-                  <span id="cg-filter-count" class="font-meta" style="font-size:0.82rem; font-weight:700; color:var(--primary);">SHOWING 96 OF 96 VERBATIM QUESTIONS</span>
+                <!-- 3 Clear Action Buttons + Clean Arabic Counter -->
+                <div class="cg-actions-bar">
+                  <div class="cg-actions-btns">
+                    <button type="button" id="cg-reveal-visible" class="btn-editorial">عرض الإجابات</button>
+                    <button type="button" id="cg-hide-visible" class="btn-editorial">إخفاء الإجابات</button>
+                    <button type="button" id="cg-reset-progress" class="btn-editorial primary">ابدأ من جديد</button>
+                  </div>
+                  <span id="cg-filter-count" style="font-size:0.88rem; font-weight:700; color:var(--primary);">المعروض الآن: 96 من 96 سؤالاً</span>
                 </div>
 
                 <details class="rev-acc" style="margin-top:0;">
                   <summary class="rev-acc-summary">
-                    <span>انتقال سريع لأي سؤال (Q01–Q96)</span>
-                    <span class="acc-chevron font-meta">96 PILLS</span>
+                    <span>انتقال سريع لسؤال معين</span>
+                    <span class="acc-chevron" style="font-size:0.82rem;">Q01 – Q96</span>
                   </summary>
                   <div class="rev-acc-body">
                     <div id="cg-jump-grid" class="cg-jump-grid"></div>
@@ -1873,6 +2136,84 @@
               </div>
 
               <div id="cg-practice-list" class="q-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             PANEL 7 — ABOUT AHMED ALI, DUA & WHATSAPP FEEDBACK
+             ================================================================== -->
+        <section id="panel-about" class="view-panel">
+          <div class="workspace">
+            <div class="reading-column">
+              <!-- Warm Student Bio Card -->
+              <div class="cg-about-hero">
+                <div class="cg-about-crest" aria-hidden="true">AA</div>
+                <div>
+                  <h2 class="cg-about-name">أحمد علي</h2>
+                  <div class="cg-about-role">STUDENT • HELPING CLASSMATES SUCCEED</div>
+                </div>
+                <p class="cg-about-bio">
+                  أهلاً بك يا زميلي العزيز! أنا <strong>أحمد علي</strong>، طالب زيك بحاول أساعد دفعتنا وزمايلي عن طريق تجميع المنهج وتبسيط الشرح وتنظيم بنك الأسئلة في مكان واحد سهل وواضح يساعدك تراجع بسرعة وتدخل الامتحان وأنت مطمّن. بالتوفيق لينا كلنا يا رب!
+                </p>
+              </div>
+
+              <!-- Heartfelt Dua Card + Interactive Ameen Button -->
+              <div class="cg-dua-card">
+                <span class="cg-memo-title" style="margin-bottom:4px;">دعوة حلوة قبل المذاكرة والامتحان</span>
+                <p class="cg-dua-text">
+                  «اللهم انفعنا بما علّمتنا، وعلّمنا ما ينفعنا، وزدنا علماً. اللهم يسّر لنا امتحاناتنا، وافتح علينا فتوح العارفين، وبارك لنا في وقتنا وفهمنا، واجعل هذا العمل خالصاً لوجهك الكريم وسبباً في توفيقنا جميعاً.»
+                </p>
+                <div class="cg-ameen-wrap">
+                  <div id="cg-ameen-burst" class="cg-ameen-burst" aria-hidden="true"></div>
+                  <button type="button" id="cg-ameen-btn" class="cg-ameen-btn">آمين 🤲</button>
+                  <div id="cg-ameen-reply" class="cg-ameen-reply" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <!-- Feedback & Bug Report -> Direct WhatsApp (01212173938) -->
+              <article class="study-section">
+                <div class="section-chrome">
+                  <div class="section-chrome-left">
+                    <span class="sidebar-dots"><span></span><span></span></span>
+                    <span>FEEDBACK &amp; CORRECTIONS • DIRECT TO WHATSAPP</span>
+                  </div>
+                  <span class="section-chrome-right">01212173938</span>
+                </div>
+                <div class="section-inner">
+                  <h3 class="section-headline-en">Suggest an Edit or Report an Issue</h3>
+                  <p class="section-headline-ar">عندك تعديل في الشرح، ملحوظة في سؤال، أو اقتراح؟ ابعتهولي مباشرة على واتساب</p>
+
+                  <form id="cg-wa-form" class="cg-wa-form" novalidate>
+                    <div>
+                      <div style="font-size:0.9rem; font-weight:700; margin-bottom:6px;">نوع الرسالة:</div>
+                      <div class="cg-filter-row">
+                        <button type="button" class="cg-filter-chip active" data-wa-topic="تعديل في الشرح">تعديل في الشرح</button>
+                        <button type="button" class="cg-filter-chip" data-wa-topic="مشكلة في سؤال">مشكلة في سؤال</button>
+                        <button type="button" class="cg-filter-chip" data-wa-topic="اقتراح تحسين">اقتراح تحسين</button>
+                        <button type="button" class="cg-filter-chip" data-wa-topic="رسالة شكر">رسالة شكر</button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="cg-wa-meta" style="display:block; font-size:0.9rem; font-weight:700; margin-bottom:5px;">اسمك أو رقم السؤال (اختياري):</label>
+                      <input id="cg-wa-meta" type="text" class="cg-ar-input" placeholder="مثال: سؤال Q25 — أو اسمك...">
+                    </div>
+
+                    <div>
+                      <label for="cg-wa-message" style="display:block; font-size:0.9rem; font-weight:700; margin-bottom:5px;">اكتب التعديل أو المشكلة هنا:</label>
+                      <textarea id="cg-wa-message" class="cg-ar-textarea" placeholder="اكتب التفاصيل ببساطة، وأول ما تضغط إرسال هيفتح شات الواتساب معايا والرسالة مكتوبة وجاهزة..."></textarea>
+                    </div>
+
+                    <button type="submit" id="cg-wa-send-btn" class="cg-wa-btn">
+                      <span class="cg-wa-btn-label">إرسال إلى واتساب</span>
+                      <span class="cg-wa-icon" aria-hidden="true">✈</span>
+                    </button>
+
+                    <div id="cg-wa-status" class="cg-wa-status" aria-live="polite"></div>
+                  </form>
+                </div>
+              </article>
             </div>
           </div>
         </section>
