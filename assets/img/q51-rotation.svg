@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270" role="img" aria-label="Q51 Rotation diagram in the x1-x3 plane viewed from the positive x2-axis">
+  <defs>
+    <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#110908"/>
+    </marker>
+    <marker id="arrPrimary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#af6d55"/>
+    </marker>
+    <marker id="arrArc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5b6633"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="416" height="266" rx="2" fill="#f9f4f1" stroke="#110908" stroke-width="2"/>
+  <rect x="2" y="2" width="416" height="32" fill="#d0cc9a" stroke="#110908" stroke-width="2"/>
+  <text x="210" y="23" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#110908">View from the positive x&#8322;-axis (x&#8321;x&#8323;-plane)</text>
+
+  <!-- Axes -->
+  <line x1="65" y1="205" x2="365" y2="205" stroke="#110908" stroke-width="1.8" marker-end="url(#arrInk)"/>
+  <line x1="150" y1="248" x2="150" y2="52" stroke="#110908" stroke-width="1.8" marker-end="url(#arrInk)"/>
+
+  <!-- Axis labels -->
+  <text x="160" y="64" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#110908">+x&#8321;</text>
+  <text x="352" y="226" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#110908">+x&#8323;</text>
+  <text x="131" y="224" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#110908">O</text>
+
+  <!-- Right-angle corner mark -->
+  <polyline points="150,187 168,187 168,205" fill="none" stroke="#110908" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Vector u along +x3 -->
+  <line x1="150" y1="205" x2="290" y2="205" stroke="#af6d55" stroke-width="3.4" marker-end="url(#arrPrimary)"/>
+  <text x="284" y="191" font-family="Georgia, serif" font-size="17" font-weight="700" font-style="italic" fill="#af6d55">u</text>
+
+  <!-- Vector Ru along +x1 -->
+  <line x1="150" y1="205" x2="150" y2="95" stroke="#af6d55" stroke-width="3.4" marker-end="url(#arrPrimary)"/>
+  <text x="162" y="102" font-family="Georgia, serif" font-size="17" font-weight="700" font-style="italic" fill="#af6d55">Ru</text>
+
+  <!-- Curved dashed arc from u to Ru -->
+  <path d="M 248,205 A 98,98 0 0 0 154,107" fill="none" stroke="#5b6633" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arrArc)"/>
+
+  <!-- Origin dot -->
+  <circle cx="150" cy="205" r="4.5" fill="#110908"/>
+</svg>
