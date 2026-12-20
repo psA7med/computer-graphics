@@ -958,7 +958,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري + مثال عملي</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">أي شغل جرافيكس بيتقسم لخطوتين: <strong><bdi class="en">Modeling</bdi></strong> يعني توصف الشكل للكمبيوتر (للمكعب: قائمة فيها 8 رؤوس وقائمة فيها 12 ضلع)، وبعدها <strong><bdi class="en">Rendering</bdi></strong> يعني الكمبيوتر يحسب ويرسم الصورة. <strong>مثال:</strong> هل <span class="m">(1,1,1)</span> و <span class="m">(-1,1,1)</span> بينهم ضلع؟ أيوه! لأن رقم واحد بس (إحداثي <span class="m">x</span>) هو اللي اتغير. أما <span class="m">(1,1,1)</span> و <span class="m">(-1,-1,1)</span> فدول اتغير فيهم رقمين، فدول قطر وجه مش ضلع!</p>
+                          <p style="margin:0;">تخيل إنك عايز تبني بيت بمكعبات الليجو:<br>• كتابة الخريطة بتاعته (فين كل ركن ومين متوصل بمين) = <strong><bdi class="en">Modeling</bdi></strong> (وصف المشهد بالأرقام).<br>• تصوير البيت ده وإظهاره كصورة على الشاشة = <strong><bdi class="en">Rendering</bdi></strong>.<br><strong>طب إزاي أعرف إن نقطتين في المكعب بينهم ضلع (<bdi class="en">Edge</bdi>)؟</strong> تخيل إنك ماشي على حرف واحد في كرتونة: يا بتتحرك يمين/شمال بس (<span class="m">x</span> يتغير)، يا فوق/تحت بس (<span class="m">y</span>)، يا قدام/ورا بس (<span class="m">z</span>) — يعني <strong>رقم واحد بس يتغير</strong>! مثال: <span class="m">(1,1,1)</span> و <span class="m">(-1,1,1)</span> بينهم ضلع لأن رقم واحد بس اتغير.</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -995,17 +995,16 @@
                         <strong>Step 1 — Subtract camera position c:</strong> &nbsp; (x, y, z) = (X, Y, Z) − c &nbsp; <em>(expresses point in camera-origin coordinates)</em><br>
                         <strong>Step 2 — Divide x and y by depth z:</strong> &nbsp; u = x / z , &nbsp;&nbsp; v = y / z &nbsp; <em>(undefined when z = 0)</em>
                       </div>
-                      <figure class="cg-diag">
-                        <img src="assets/img/diag-pinhole.svg" alt="Pinhole camera similar triangles diagram" width="560" height="210" loading="lazy" decoding="async">
-                        <figcaption>اشتقاق قانون الإسقاط المنظوري من تشابه المثلثات: <span class="m">v / 1 = y / z</span></figcaption>
-                      </figure>
                     </div>
                     <div class="micro-ar">
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري + أمثلة محلولة</div>
                         <div class="ar-block-content">
-                          <p style="margin:0 0 8px;">تخيل عينك هي ثقب الكاميرا (<bdi class="en">Pinhole</bdi>) عند نقطة الأصل. أي حاجة بعيدة بتبان أصغر لأننا بنقسم على المسافة <span class="m">z</span> (من تشابه المثلثات). عشان تسقط أي نقطة 3D امشي بالترتيب ده وممنوع تعكسه: <strong>(1) اطرح موقع الكاميرا <span class="m">c</span> الأول</strong> عشان تخلي الكاميرا هي الصفر، <strong>(2) اقسم <span class="m">x</span> و <span class="m">y</span> على العمق <span class="m">z</span></strong>.</p>
-                          <p style="margin:0;"><strong>مثال 1 (camera-relative — <span class="m">Q31</span>):</strong> النقطتين <span class="m">(2,2,4)</span> و <span class="m">(6,2,4)</span> جاهزين بالنسبة للكاميرا، فنقسم على <span class="m">z=4</span> مباشرة: تطلع <span class="m">(1/2, 1/2)</span> و <span class="m">(3/2, 1/2)</span>.<br><strong>مثال 2 (<span class="m">Q44</span>):</strong> النقطتين <span class="m">(1,2,4)</span> و <span class="m">(2,4,8)</span> مضاعفات لبعض (×2)، فلما نقسم على <span class="m">z</span> الاتنين يدوا نفس النقطة <span class="m">(1/4, 1/2)</span>!</p>
+                          <p style="margin:0 0 8px;">ليه العربية البعيدة بتبان صغيرة؟ لأننا ببساطة بنقسم مقاسها على بُعدها عن الكاميرا <span class="m">z</span>! القانون جاي من <strong>تشابه المثلثات</strong>. وعشان تسقط أي نقطة 3D على الشاشة امشي خطوتين وممنوع تعكسهم:<br>
+                          <strong>1) اطرح مكان الكاميرا <span class="m">c</span> الأول:</strong> كده الكاميرا بقت هي الصفر <span class="m">(0,0,0)</span>.<br>
+                          <strong>2) اقسم <span class="m">x</span> و <span class="m">y</span> على العمق <span class="m">z</span>:</strong> تطلعلك النقطة <span class="m">(u, v)</span> على الشاشة.</p>
+                          <p style="margin:0;"><strong>مثال 1 (<span class="m">Q31</span>):</strong> لو السؤال قالك النقط أصلاً <bdi class="en">camera-relative</bdi> زي <span class="m">(2,2,4)</span> و <span class="m">(6,2,4)</span>، يبقى الخطوة 1 معمولة جاهزة! اقسم على <span class="m">z=4</span> على طول تطلع <span class="m">(1/2, 1/2)</span> و <span class="m">(3/2, 1/2)</span>.<br>
+                          <strong>مثال 2 (<span class="m">Q44</span>):</strong> النقطتين <span class="m">(1,2,4)</span> و <span class="m">(2,4,8)</span> التانية ضعف الأولى بالضبط — لما تقسم على <span class="m">z</span> الاتنين يدوا نفس النقطة <span class="m">(1/4, 1/2)</span> لأنهم على نفس خط النظر!</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -1064,7 +1063,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">الخط في الرياضيات خط متصل رفيع، لكن الشاشة مربعات منفصلة (بيكسلات) كل مربع ليه لون فريد خاص بيه. تحويل الخط المتصل لبيكسلات اسمه <strong><bdi class="en">Rasterization</bdi></strong>. وليه مفيش طريقة واحدة صح؟ لأن لو قلت "نوّر أي بيكسل الخط يلمسه" هيطلع خط تخين غير ناتج <strong>قاعدة الماسة (<bdi class="en">Diamond rule</bdi>)</strong> اللي بتنور البيكسل بس لو الخط قطع الماسة الداخلية بتاعته. وكمان خوارزمية رسم الخط الكويسة مينفعش تلف على كل بيكسلات الشاشة (<span class="m">n²</span>)، لازم تشتغل على قد عدد بيكسلات الخط نفسه (<span class="m">n</span>) وبس!</p>
+                          <p style="margin:0;">تخيل إنك ماسك قلم ومسطرة وبتشد خط على <strong>كراسة مربعات</strong>. كل مربع صغير في الكراسة هو <strong>بيكسل</strong>، وكل مربع تقدر تلونه بأي لون لوحده. تلوين المربعات عشان تبان شكل الخط اسمه <strong><bdi class="en">Rasterization</bdi></strong>.<br><strong>ليه مفيش طريقة واحدة صح؟</strong> لأن واحد هيقول "لوّن أي مربع القلم لمسه" (خط تخين)، والتاني هيستخدم <strong>قاعدة الماسة (<bdi class="en">Diamond rule</bdi>)</strong> اللي بتلوّن المربع بس لو الخط عدّى جوه الماسة اللي في نصه! وطبعاً عشان ترسم خط في الكراسة مش هتعدي على كل مربعات الصفحة (<span class="m">n²</span>)، هتلون مربعات الخط نفسه بس (<span class="m">n</span>)!</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -1115,7 +1114,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري + أمثلة</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">الكود ده بيبدا من <span class="m">u1</span> لحد <span class="m">u2</span>؛ في كل خطوة يزوّد <span class="m">u</span> بـ 1، ويزوّد <span class="m">v</span> بمقدار الميل <span class="m">s = (v2−v1)/(u2−u1)</span> (مثلاً من <span class="m">(0,0)</span> لـ <span class="m">(5,2)</span> الميل <span class="m">2/5</span>). لو الطرفين معكوسين زي <span class="m">(7,4) → (1,1)</span> نبدّل الطرفين (<bdi class="en">swap endpoints</bdi>) عشان <span class="m">u1 &lt; u2</span>، بس لازم نتحقق كمان إن <span class="m">v1 &lt; v2</span> و <span class="m">0 &lt; s &lt; 1</span>! وخد بالك من أكبر فخ: الكود بيعمل <span class="m">v += s</span> <strong>قبل</strong> <bdi class="en">draw</bdi> فلو الميل كبير شوية أول بيكسل هيطلع <span class="m">v1 + 1</span> مش <span class="m">v1</span>!</p>
+                          <p style="margin:0;">الكود ده بسيط جداً: كل خطوة بتمشي مربع واحد يمين (<span class="m">u</span> تزيد 1)، وبتطلع لفوق بمقدار الميل <span class="m">s = (v2−v1)/(u2−u1)</span> (مثلاً من <span class="m">(0,0)</span> لـ <span class="m">(5,2)</span> الميل <span class="m">2/5</span>).<br>• لو الخط معكوس من اليمين للشمال زي <span class="m">(7,4) → (1,1)</span> بنبدّل النقطتين (<bdi class="en">swap</bdi>) عشان نمشي يمين، بس لازم برضه نتأكد إن <span class="m">v1 &lt; v2</span> و <span class="m">0 &lt; s &lt; 1</span>.<br>• <strong>أكبر فخ (<span class="m">Q77</span>):</strong> الكود بيطلع لفوق (<span class="m">v += s</span>) <strong>قبل</strong> ما يرسم (<bdi class="en">draw</bdi>)! تخيل إنك بتطلع درجة سلم الأول وبعدين تدهنها — كده سبت الأرضية الأولى من غير دهان، فعشان كده أول نقطة مش مضمون إنها أول بيكسل ينور!</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -1210,7 +1209,7 @@
                         <div class="ar-block">
                           <div class="ar-block-title">الشرح بالمصري + أمثلة</div>
                           <div class="ar-block-content">
-                            <p style="margin:0;">الجبر الخطي هو الكوبري اللي بيحوّل أفكار الهندسة والفيزياء لحسابات كمبيوتر سريعة. المتجه عبارة عن سهم بيحمل معلومتين: <strong>اتجاه وطول</strong>. لو وصفته بطول وزاوية ده اسمه <strong><bdi class="en">Polar</bdi></strong>، ولو بـ <span class="m">(x,y)</span> ده اسمه <strong><bdi class="en">Cartesian</bdi></strong> — ومينفعش أبداً تقارن رقمين من نظامين مختلفين مباشرة!</p>
+                            <p style="margin:0;">الجبر الخطي هو الكوبري اللي بيخلي الكمبيوتر يفهم الهندسة والفيزياء بالأرقام. وأبسط حاجة فيه هي <strong>المتجه (<bdi class="en">Vector</bdi>)</strong>: ده مجرد سهم بيقولك "امشي 5 متر ناحية اليمين" — يعني شايل معلومتين بس: <strong>اتجاه وطول</strong>.<br>• لو وصفته بـ (طول وزاوية) ← اسمه <bdi class="en">Polar</bdi>. لو بـ <span class="m">(x, y)</span> ← اسمه <bdi class="en">Cartesian</bdi>.<br>• <strong>وممنوع تقارن أرقام من نظامين مختلفين مباشرة</strong> — زي ما مينفعش تقارن 5 كيلو بـ 5 سنتيمتر!</p>
                           </div>
                         </div>
                       </div>
@@ -1222,20 +1221,19 @@
                         <span class="source-tag">Lec 2 • Slides 15–20</span>
                       </div>
                       <div class="concept-en">
-                        <span class="block-kicker">ORIGINAL FORMULAS &amp; DIAGRAM (SLIDES 15–20)</span>
+                        <span class="block-kicker">ORIGINAL FORMULAS (SLIDES 15–20)</span>
                         <div class="cg-formula-box">
                           <strong>Vector from A to B:</strong> &nbsp; B − A &nbsp;&nbsp; | &nbsp;&nbsp; <strong>Midpoint of a and b:</strong> &nbsp; m = (a + b) / 2 &nbsp; <em>[Slide ex: (3,4) &amp; (7,2) → (5,3)]</em>
                         </div>
-                        <figure class="cg-diag">
-                          <img src="assets/img/diag-vectors.svg" alt="Triangle inequality, vector B-A, and midpoint diagram" width="560" height="190" loading="lazy" decoding="async">
-                          <figcaption>متباينة المثلث + المتجه من A إلى B (<span class="m">B − A</span>) ونقطة المنتصف <span class="m">(A+B)/2</span></figcaption>
-                        </figure>
                       </div>
                       <div class="micro-ar">
                         <div class="ar-block">
-                          <div class="ar-block-title">الشرح بالمصري + مثال من البنك</div>
+                          <div class="ar-block-title">الشرح بالمصري + أمثلة من البنك</div>
                           <div class="ar-block-content">
-                            <p style="margin:0;">المتجه <strong>من A إلى B</strong> دايماً النهاية ناقص البداية (<span class="m">B − A</span>). مثلاً في <span class="m">Q17</span> من <span class="m">A=(3,−1)</span> لـ <span class="m">B=(−2,5)</span> نحسب <span class="m">(−2−3, 5−(−1)) = (−5, 6)</span>. وفي <span class="m">Q61</span>: <span class="m">2(1,−2) + 3(0,4) = (2,−4) + (0,12) = (2,8)</span>.</p>
+                            <p style="margin:0;">قاعدتين حافظهم من غير تفكير:<br>
+                            • <strong>المتجه من A إلى B:</strong> دايماً <strong>النهاية ناقص البداية</strong> (<span class="m">B − A</span>). مثال (<span class="m">Q17</span>): من <span class="m">A=(3,−1)</span> لـ <span class="m">B=(−2,5)</span> نحسب <span class="m">(−2−3, 5−(−1)) = (−5, 6)</span>.<br>
+                            • <strong>المنتصف (<bdi class="en">Midpoint</bdi>):</strong> اجمعهم واقسم على 2: <span class="m">(a+b)/2</span>.<br>
+                            • <strong>ضرب في ثابت وجمع (<span class="m">Q61</span>):</strong> <span class="m">2(1,−2) + 3(0,4) = (2,−4) + (0,12) = (2,8)</span>.</p>
                           </div>
                         </div>
                         <div class="cg-memo-core">
@@ -1279,7 +1277,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">أي حاجة ينفع تجمعها وتضربها في رقم تقدر تعاملها كمتجه! الصورة مثلاً دالة بتاخد مكان البيكسل وتديك لونه. وفي فضاء الدوال، <strong>المتجه الصفري</strong> (<span class="m">Q50</span>) هو الدالة اللي قيمتها بتساوي <strong>صفر عند كل قيم <span class="m">x</span></strong> (عشان لما تجمعها على أي دالة ترجّعها زي ما هي).</p>
+                          <p style="margin:0;">تخيل إن الصورة هي مجرد جدول كبير فيه رقم سطوع لكل بيكسل — يعني نقدر نجمع صورتين أو نضرب صورة في رقم عشان نفتحها أو نغمقها، زي المتجهات بالضبط! وزي ما الصفر في الأرقام لما تجمعه على أي حاجة مبيغيرهاش (<span class="m">5+0=5</span>)، <strong>المتجه الصفري في الدوال (<span class="m">Q50</span>)</strong> هو الدالة اللي قيمتها <strong>صفر في كل مكان</strong> (صورة سوداء بالكامل)!</p>
                         </div>
                       </div>
                     </div>
@@ -1315,7 +1313,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري + أمثلة</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">الـ <strong><bdi class="en">Norm</bdi></strong> يعني "الطول": في المتجهات بناخد الجذر التربيعي لمجموع المربعات، وفي الدوال على <span class="m">[0,1]</span> بنبدّل المجموع بتكامل ونسيب التربيع والجذر زي ما هما! <strong>مثال متباينة المثلث (<span class="m">Q73</span>):</strong> لو طول <span class="m">u</span> بـ 3 وطول <span class="m">v</span> بـ 4، يبقى طول <span class="m">u+v</span> آخره <span class="m">3+4=7</span> وأقل حاجة <span class="m">4−3=1</span>، يعني <strong>8 مستحيلة</strong>! <strong>وفخ مهم (<span class="m">Q84</span>):</strong> لو ضربت المتجه في 2، طوله بيتضاعف مرتين، لكن <strong>مربع طوله</strong> بيتضاعف <strong>4 مرات</strong> (<span class="m">‖2u‖² = 4‖u‖²</span>)!</p>
+                          <p style="margin:0;">كلمة <strong><bdi class="en">Norm</bdi></strong> شكلها يخض بس معناها ببساطة <strong>"الطول"</strong>! في المتجهات بنربع الأرقام ونجمعهم وناخد <strong>الجذر</strong>، وفي الدوال بنعمل نفس الشيء بس بالتكامل.<br>• <strong>متباينة المثلث (<span class="m">Q36, Q73</span>):</strong> تخيل رايح من البيت للكلية — المشي في خط مستقيم (<span class="m">u+v</span>) دايماً أقصر من إنك تلف تروح القهوة (<span class="m">u</span>) وبعدها الكلية (<span class="m">v</span>)! فلو <span class="m">|u|=3</span> و <span class="m">|v|=4</span>، أقصى طول لمجموعهم <span class="m">3+4=7</span> وأقل طول <span class="m">4−3=1</span>، يعني <strong>8 مستحيلة</strong>.<br>• <strong>فخ مربع الطول (<span class="m">Q84</span>):</strong> لو عندك مربع ضلعه 3 مساحته <span class="m">9</span>، لو ضاعفت الضلع بقى 6 مساحته بتبقى <span class="m">36</span> (<strong>4 أضعاف مش ضعفين!</strong>) — نفس الكلام: <span class="m">‖2u‖² = 4‖u‖²</span>!</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -1350,16 +1348,18 @@
                       <span class="block-kicker">ORIGINAL ENGLISH &amp; FORMULAS (SLIDES 29–36)</span>
                       <div class="cg-formula-box">
                         <strong>Other names (s.30):</strong> Scalar product / <strong>Dot product</strong> &nbsp; | &nbsp; <strong>Self product (s.32):</strong> ⟨u, u⟩ = |u|²<br>
+                        <strong>Geometric meaning (s.31):</strong> For unit vectors (|u|=|v|=1), ⟨u, v⟩ measures the <strong>projection / extent</strong> of one vector along the direction of the other.<br>
+                        <strong>5 Formal Axioms (s.33):</strong> ⟨u,v⟩=⟨v,u⟩, &nbsp; ⟨u,u⟩≥0, &nbsp; ⟨u,u⟩=0 ⇔ u=0, &nbsp; ⟨au,v⟩=a⟨u,v⟩, &nbsp; ⟨u+v,w⟩=⟨u,w⟩+⟨v,w⟩<br>
                         <strong>Euclidean (s.34):</strong> ⟨u, v⟩ = Σ uᵢ vᵢ &nbsp; <em>[Ex: (4,1)·(1,3) = 4+3 = 7]</em><br>
-                        <strong>L² Inner Product on [0,1] (s.35):</strong> ⟨f, g⟩ = ∫₀¹ f(x)·g(x) dx &nbsp; <em>(NO square root!)</em><br>
+                        <strong>L² Inner Product on [0,1] (s.35):</strong> ⟨f, g⟩ = ∫₀¹ f(x)·g(x) dx &nbsp; <em>(NO square root! Slide ex: ∫₀¹ x²(1−x)² dx = 1/30)</em><br>
                         <strong>Image derivative norm (s.36):</strong> Captures <strong>edges ("interesting stuff")</strong> in the image.
                       </div>
                     </div>
                     <div class="micro-ar">
                       <div class="ar-block">
-                        <div class="ar-block-title">الشرح بالمصري + مثال</div>
+                        <div class="ar-block-title">الشرح بالمصري + أمثلة</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">الضرب الداخلي (<bdi class="en">Inner / Dot product</bdi>) بيقيس مدى توافق اتجاه متجهين. لما تضرب المتجه في نفسه <span class="m">⟨u, u⟩</span> يديك <strong>مربع طوله <span class="m">|u|²</span></strong>. وفي الدوال على <span class="m">[0,1]</span> بنضرب الدالتين ونكامل (بدون جذر!). <strong>مثال (<span class="m">Q56</span>):</strong> لو <span class="m">f(x)=x</span> و <span class="m">g(x)=1</span> يبقى <span class="m">∫₀¹ x·1 dx = [x²/2]₀¹ = 1/2</span>. وفي الصور، حساب الـ <bdi class="en">norm</bdi> لمشتقة الصورة بيطلعلك <strong>الحواف (<bdi class="en">Edges</bdi>)</strong> اللي اللون بيتغير عندها فجأة!</p>
+                          <p style="margin:0;">الضرب الداخلي (<bdi class="en">Inner / Dot product</bdi>) بيسأل سؤال واحد بسيط: <strong>"هل السهمين دول ماشيين في نفس الاتجاه؟"</strong> لو في نفس الاتجاه يديك رقم كبير (ولمتجهي وحدة يقيس مسقط الأول على التاني)، ولو متعامدين (زاوية 90°) يديك <strong>صفر</strong>! ولو ضربت السهم في نفسه <span class="m">⟨u, u⟩</span> يديك <strong>مربع طوله <span class="m">|u|²</span></strong>.<br>• في الدوال على <span class="m">[0,1]</span> بنضرب الدالتين ونكاملهم (<strong>من غير جذر!</strong>): في السلايد <span class="m">∫₀¹ x²(1−x)² dx = 1/30</span>، وفي البنك (<span class="m">Q56</span>) <span class="m">∫₀¹ x·1 dx = 1/2</span>.<br>• وفي الصور: المشتقة بتدور على الأماكن اللي اللون فيها بيقفز فجأة (زي شعر أسود جنب حيطة بيضا) — عشان كده حساب الـ <bdi class="en">norm</bdi> لمشتقة الصورة بيطلعلك <strong>الحواف (<bdi class="en">Edges</bdi>)</strong>!</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -1402,7 +1402,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري + أمثلة</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">أسهل اختبار في 3 ثواني: الدالة الخطية ممنوع فيها (1) رقم ثابت مجموع زي <span class="m">3x + 1</span> (اسمها <bdi class="en">Affine</bdi> لأن <span class="m">f(0)=1≠0</span>)، أو (2) أسس زي <span class="m">x²</span>، أو (3) ضرب متغيرات زي <span class="m">xy</span>. بالتالي <span class="m">f(x)=3x</span> و <span class="m">f(x,y)=(2x, x+y)</span> خطيتان! <strong>مثال (<span class="m">Q62</span>):</strong> لو <span class="m">f(x,y)=(2x+y, x−y)</span> يبقى <span class="m">f(2,3) = (2·2+3, 2−3) = (7, −1)</span>.</p>
+                          <p style="margin:0;">الدالة الخطية (<bdi class="en">Linear</bdi>) عندها قاعدة حديدية: <strong>لو دخلّتلها صفر، لازم تطلّع صفر (<span class="m">f(0)=0</span>)</strong>! أول ما تلاقي رقم ثابت مجموع زي <span class="m">3x + 1</span>، جرب تحط <span class="m">x=0</span> هيطلع <span class="m">1</span> مش صفر ← اقفشها فوراً! دي اسمها <bdi class="en">Affine</bdi> مش <bdi class="en">Linear</bdi>. وكمان ممنوع أي أس (<span class="m">x²</span>) أو ضرب متغيرين (<span class="m">xy</span>). بالتالي <span class="m">f(x)=3x</span> و <span class="m">f(x,y)=(2x, x+y)</span> خطيتان 100%! <strong>مثال (<span class="m">Q62</span>):</strong> عوض بـ <span class="m">x=2, y=3</span> في <span class="m">(2x+y, x−y)</span> يطلع <span class="m">(7, −1)</span>.</p>
                         </div>
                       </div>
                     </div>
@@ -1429,12 +1429,18 @@
                       <div class="concept-en">
                         <span class="block-kicker">ORIGINAL ENGLISH (SLIDES 45–48)</span>
                         <ul class="verbatim-list">
-                          <li><strong>Span (s.45):</strong> All linear combinations; two non-parallel vectors in the plane span <strong>the entire plane</strong>.</li>
-                          <li><strong>Orthonormal Basis (s.48):</strong> Vectors that are <strong>unit length</strong> (<span class="m">|eᵢ|=1</span>) and <strong>mutually orthogonal</strong>: <strong><span class="m">⟨eᵢ, eⱼ⟩ = 1</span> if <span class="m">i = j</span>, and <span class="m">0</span> otherwise</strong>. <em>(Common bug: projecting onto a non-orthonormal basis!)</em></li>
+                          <li><strong>Span (s.45–46):</strong> All linear combinations; two non-parallel vectors in the plane span <strong>the entire plane</strong>. Key connection (s.46): <em>"The image of any linear map is the span of some vectors."</em></li>
+                          <li><strong>Basis (s.47) &amp; Orthonormal Basis (s.48):</strong> <span class="m">n</span> vectors spanning <span class="m">ℝⁿ</span>. An <strong>orthonormal basis</strong> has vectors that are <strong>unit length</strong> (<span class="m">|eᵢ|=1</span>) and <strong>mutually orthogonal</strong>: <strong><span class="m">⟨eᵢ, eⱼ⟩ = 1</span> if <span class="m">i = j</span>, and <span class="m">0</span> otherwise</strong>. <em>(Common bug: projecting onto a non-orthonormal basis!)</em></li>
                         </ul>
                       </div>
                       <div class="micro-ar">
-                        <div class="cg-memo-core" style="margin-top:0;">
+                        <div class="ar-block">
+                          <div class="ar-block-title">الشرح بالمصري</div>
+                          <div class="ar-block-content">
+                            <p style="margin:0;">• <strong><bdi class="en">Span</bdi>:</strong> تخيل معاك سهمين مش في نفس الخط على ورقة — تقدر تمشي بيهم لحد ما توصل لأي نقطة في <strong>الورقة كلها (<bdi class="en">The entire plane</bdi>)</strong>، وصورة أي دالة خطية هي دايماً <bdi class="en">Span</bdi> لشوية متجهات!<br>• <strong><bdi class="en">Orthonormal Basis</bdi>:</strong> تخيل مسطرتين بتوع <span class="m">x</span> و <span class="m">y</span> عاملين زاوية قائمة <span class="m">90°</span> (<bdi class="en">Ortho</bdi> = متعامدين فالضرب الداخلي بينهم <span class="m">0</span>)، وكل مسطرة طولها <strong>1</strong> (<bdi class="en">Normal</bdi> = ضربها في نفسها <span class="m">1</span>)!</p>
+                          </div>
+                        </div>
+                        <div class="cg-memo-core">
                           <span class="cg-memo-title">تركيز الامتحان (Q11, Q19, Q78)</span>
                           <ul class="cg-memo-list">
                             <li><span class="mk">Span in ℝ² (Q78)</span><span class="mv">متجهان غير متوازيين يولّدان <strong>المستوى بالكامل</strong> (<bdi class="en">The entire plane</bdi>).</span></li>
@@ -1461,7 +1467,7 @@
                         <div class="ar-block">
                           <div class="ar-block-title">الشرح بالمصري</div>
                           <div class="ar-block-content">
-                            <p style="margin:0;"><strong><bdi class="en">Gram-Schmidt</bdi></strong> طريقة لتحويل أي أساس عادي لـ <bdi class="en">Orthonormal</bdi> بتطبيع الأول وطرح مسقطه من اللي بعده بالتكرار. و<strong><bdi class="en">Fourier</bdi></strong> هو تمثيل أي إشارة على أساس متعامد من موجات <span class="m">sin/cos</span> (وده أساس الترددات في المحاضرة 3!). و<strong>المصفوفة</strong> جدول أعمدته هي صور متجهات الأساس (وده أساس مصفوفات الدوران في شابتر 5!).</p>
+                            <p style="margin:0;">• <strong><bdi class="en">Gram-Schmidt</bdi>:</strong> لو معاك مساطر مايلة، الخوارزمية دي بتعدلها وتخليها متعامدة وطول كل واحدة 1 خطوة بخطوة.<br>• <strong><bdi class="en">Fourier</bdi>:</strong> زي الـ <bdi class="en">Equalizer</bdi> في السماعات اللي بيفصل الأغنية لـ Bass (تردد بطيء) و Treble (تردد سريع) — بيفكك أي صورة أو موجة لموجات بسيطة (<span class="m">sin/cos</span>).<br>• <strong>المصفوفة:</strong> مجرد جدول منظم بيخزّن التحويل في أعمدته عشان الكمبيوتر يحسبه بسرعة.</p>
                           </div>
                         </div>
                       </div>
@@ -1537,7 +1543,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">الفرق الذهبي في مين اللي بتلف عليه الأول: في <strong><bdi class="en">Rasterization</bdi></strong> بتمسك كل مثلث وتشوف أنهي بيكسلات تحته (سريعة جداً للمعاينة التفاعلية)، أما في <strong><bdi class="en">Ray Tracing</bdi></strong> بتمسك كل بيكسل وتدور على المثلثات الظاهرة فيه. والـ 6 مراحل ترتيبهم منطقي: تحط الجسم في مكانه ← تسقطه على الشاشة ← تعرف أنهي بيكسلات جوه المثلث الأول ← تحسب الألوان/الخواص عندها ← تلوّنه بالـ <bdi class="en">Shader</bdi> ← وتدمج النتيجة بالعمق (<bdi class="en">depth</bdi>) عشان تختار الأقرب للكاميرا!</p>
+                          <p style="margin:0;">تخيل أوضة فيها كراسي وأنت باصص من شباك مقسّم لمربعات:<br>• <strong><bdi class="en">Rasterization</bdi>:</strong> بتمسك كل كرسي (مثلث) وتشوف هو مغطي أنهي مربعات في الشباك ← سريعة جداً وممتازة للألعاب والمعاينة السريعة!<br>• <strong><bdi class="en">Ray Tracing</bdi>:</strong> بتبص من كل مربع في الشباك وتشوف أول كرسي تشوفه ← إضاءتها واقعية جداً لكنها أبطأ.<br>والـ 6 مراحل ترتيبهم بديهي جداً: حط المجسم في مكانه ← أسقطه على الشاشة ← شوف أنهي بيكسلات جوه المثلث الأول ← احسب ألوان النقط اللي جواه ← شغّل الإضاءة (<bdi class="en">Shade</bdi>) ← ادمج كل حاجة واختار الأقرب للكاميرا بالعمق (<bdi class="en">Depth</bdi>)!</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -1581,7 +1587,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">ليه منحسبش بالهندسة نسبة المساحة المغطاة من البيكسل وخلاص؟ لأن أول ما كذا مثلث يتداخلوا أو يخترقوا بعض جوه نفس البيكسل، الجزء الظاهر من المثلث الخلفي بيتقطع لمناطق منفصلة وغير محدبة (<bdi class="en">separate, non-convex regions</bdi>) وحساب مساحتها صعب جداً! الحل إننا نختبر نقط عينات جوه البيكسل — وطبعاً لازم <strong>نوزّع النقط على مساحة البيكسل كلها</strong> مش نجمعها في النص عشان نلقط الأطراف الرفيعة!</p>
+                          <p style="margin:0;">• <strong><bdi class="en">Coverage</bdi>:</strong> هل المثلث مغطي المربع ده؟<br>• <strong><bdi class="en">Occlusion</bdi>:</strong> لو فيه مثلثين فوق بعض، مين فيهم اللي قدّام (أقرب للكاميرا) وبيغطي على التاني؟<br><strong>ليه منحسبش المساحة بالظبط؟</strong> تخيل ورقتين مثلثين فوق بعض وفيه واحدة خرقت التانية جوه بيكسل واحد — الحتة اللي باينة بتتقطع لحتت مفصولة وشكلها غريب (<bdi class="en">separate, non-convex regions</bdi>) صعب تتحسب! الحل؟ نحط نقط اختبار (عينات) <strong>متوزعة على المربع كله</strong> بدل ما نكومها في النص عشان نلقط الأطراف الرفيعة.</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -1625,7 +1631,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري + مثال</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">الـ <strong><bdi class="en">Sampling</bdi></strong> هو قياس إشارة متصلة عند نقط منفصلة. <strong>مثال (<span class="m">Q52</span>):</strong> لو نفس عدد عينات الصوت اتحط في <span class="m">0.5</span> ثانية بدل <span class="m">1</span> ثانية (والأصلي كان <span class="m">44.1 kHz</span>)، يبقى بنقيس أسرع مرتين: المعدل يتضاعف لـ <span class="m">88.2 kHz</span> والفترة بين العينات تقل للنص! ولما نعيد بناء الإشارة، التوصيل الخطي بين <strong>أقرب عينتين</strong> (<bdi class="en">Piecewise linear / Linear interpolation</bdi>) بيطلع <strong>أنعم</strong> من <bdi class="en">Nearest Neighbor</bdi>.</p>
+                          <p style="margin:0;">الـ <strong><bdi class="en">Sampling</bdi></strong> زي إنك تاخد لقطات (قياسات) متفرقة لحاجة شغالة باستمرار. <strong>مثال (<span class="m">Q52</span>):</strong> لو نفس عدد اللقطات اتصور في <strong>نص ثانية</strong> بدل ثانية كاملة (والأصلي كان <span class="m">44.1 kHz</span>)، يبقى بنقيس أسرع مرتين (<span class="m">88.2 kHz</span>) والوقت بين كل لقطة والتانية قل للنص!<br>ولما نعيد بناء الشكل من اللقطات: لو كررت أقرب لقطة بس (<bdi class="en">Nearest Neighbor</bdi>) بيطلع شكل مكسّر زي السلم، أما لو وصلت خط مستقيم بين <strong>أقرب لقطتين</strong> (<bdi class="en">Linear Interpolation</bdi>) بيطلع <strong>أنعم</strong> بكتير!</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -1659,21 +1665,18 @@
                     <div class="concept-en">
                       <span class="block-kicker">ORIGINAL ENGLISH (SLIDES 25–34)</span>
                       <ul class="verbatim-list">
+                        <li><strong>Coverage Function (s.25):</strong> <span class="m">coverage(x, y) = 1</span> if triangle contains <span class="m">(x, y)</span>, and <span class="m">0</span> otherwise.</li>
                         <li><strong>Pixel Center (s.26):</strong> Integer pixel <span class="m">(x, y)</span> is tested at its center <strong><span class="m">(x + 0.5, y + 0.5)</span></strong>.</li>
                         <li><strong>Shared Edge Problem (s.27–28):</strong> Without a tie-breaking rule, a sample on a shared edge may be <strong>drawn twice or not drawn at all</strong>.</li>
                         <li><strong>Top-Left Rule (s.28):</strong> A sample on a boundary edge is <strong>included</strong> if it lies on a <strong>Top edge</strong> (horizontal upper boundary) or a <strong>Left edge</strong> (a <strong>nonhorizontal edge on the triangle's left side</strong>).</li>
                         <li><strong>Real LCD Pixel (s.31–33):</strong> A real LCD pixel is <strong>NOT</strong> a perfectly uniform square of light (it has RGB subpixels and dark gaps).</li>
                       </ul>
-                      <figure class="cg-diag">
-                        <img src="assets/img/diag-topleft.svg" alt="Pixel center and Top-Left rule diagram" width="560" height="196" loading="lazy" decoding="async">
-                        <figcaption>مركز البيكسل <span class="m">(x+0.5, y+0.5)</span> + قاعدة <bdi class="en">Top-Left</bdi> لعدم تكرار أو فقدان الضلع المشترك</figcaption>
-                      </figure>
                     </div>
                     <div class="micro-ar">
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري + أمثلة</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">بنختبر كل بيكسل عند مركزه بزيادة <span class="m">0.5</span> على الرقمين: فالبيكسل <span class="m">(7,3)</span> مركزه <span class="m">(7.5, 3.5)</span> (<span class="m">Q57</span>). ولو عينة وقعت بالضبط على ضلع مشترك بين مثلثين ومفيش قاعدة فصل، يا إما تترسم مرتين يا إما متترسمش خالص وتعمل ثقب (<span class="m">Q79</span>)! عشان كده قاعدة <strong><bdi class="en">Top-Left</bdi></strong> بتحسب النقطة داخل المثلث بس لو على <strong>الضلع العلوي الأفقي (<bdi class="en">Top edge</bdi> — <span class="m">Q80</span>)</strong> أو <strong>ضلع غير أفقي على الشمال (<bdi class="en">Left edge</bdi> — <span class="m">Q60</span>)</strong>. وأخيراً فكرة إن بيكسل شاشة <bdi class="en">LCD</bdi> مربع ضوء متجانس تماماً دي مجرد تقريب (<span class="m">Q91 = False</span>).</p>
+                          <p style="margin:0;">بنختبر دالة اسمها <span class="m">coverage(x,y)</span> (بترجع <strong>1</strong> لو النقطة جوه المثلث و <strong>0</strong> لو بره) عند <strong>نص كل مربع</strong> (بنزود <span class="m">0.5</span> على الرقمين: فالمربع <span class="m">(7,3)</span> نصّه <span class="m">(7.5, 3.5)</span> — <span class="m">Q57</span>).<br><strong>قصة السور المشترك (<span class="m">Q79, Q60, Q80</span>):</strong> تخيل جارين (مثلثين) بينهم سور مشترك — لو الاتنين دهنوه يترسم مرتين، ولو محدش دهنه يفضل شرخ فاضي! فالحل هو قاعدة <strong><bdi class="en">Top-Left</bdi></strong>: كل مثلث بيدهن بس سوره <strong>العلوي الأفقي (<bdi class="en">Top edge</bdi>)</strong> وسوره <strong>الشمال غير الأفقي (<bdi class="en">Left edge</bdi>)</strong> — كده كل سور يترسم مرة واحدة بالضبط! وأخيراً: بيكسل شاشة <bdi class="en">LCD</bdi> مش مربع ضوء متجانس بالظبط (<span class="m">Q91 = False</span>).</p>
                         </div>
                       </div>
                     </div>
@@ -1699,17 +1702,16 @@
                     <div class="concept-en">
                       <span class="block-kicker">ORIGINAL ENGLISH (SLIDES 35–48)</span>
                       <ul class="verbatim-list">
-                        <li><strong>Low-frequency signals (s.37, 40, 42):</strong> Vary <strong>slowly</strong>; correspond to <strong>smooth image regions</strong>.</li>
-                        <li><strong>High-pass filter (s.45):</strong> Preserves rapid changes, i.e., <strong>edges</strong>.</li>
+                        <li><strong>Frequency Bands (s.37–45):</strong> <strong>Low frequencies</strong> (low-pass filter, s.42) vary <strong>slowly</strong> and correspond to <strong>smooth image regions</strong>; <strong>Mid-range frequencies</strong> (band-pass filter, s.43–44) capture medium details; <strong>High frequencies</strong> (<strong>high-pass filter</strong>, s.45) preserve <strong>edges</strong>.</li>
                         <li><strong>Superposition (s.46):</strong> Reconstructed pixel value = <strong>sum</strong> of frequency-component contributions.</li>
-                        <li><strong>Aliasing (s.18, 35, 39–40, 47–48):</strong> Occurs when <strong>sampling is insufficient</strong>; <strong>two different signals can produce identical samples</strong>; in audio a rising tone can seem to <strong>fall back down</strong>; in video (wagon wheel) an 8-spoke wheel turning 45°/frame appears <strong>to stand still</strong>.</li>
+                        <li><strong>Aliasing (s.18, 35, 39–40, 47–48):</strong> Occurs when <strong>sampling is insufficient</strong>; <strong>two different signals can produce identical samples</strong>. Three demos: <em>Audio chirp</em> (rising tone seems to <strong>fall back down</strong>), <em>Spatial aliasing</em> (<span class="m">sin(x² + y²)</span> produces false rings, s.47), and <em>Temporal aliasing</em> (8-spoke wagon wheel turning 45°/frame appears <strong>to stand still</strong>, s.48).</li>
                       </ul>
                     </div>
                     <div class="micro-ar">
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري + أمثلة</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">التردد المنخفض = تغيّر بطيء ومناطق ناعمة، والعالي = تغيّر سريع وحواف (وبيحفظها <bdi class="en">High-pass filter</bdi>). ولما تجمع 3 طبقات تردد مساهماتها <span class="m">50, 12, −7</span> عند بيكسل بيطلع الناتج مجموعهم <span class="m">55</span> (<span class="m">Q90</span>). والـ <strong><bdi class="en">Aliasing</bdi></strong> بيحصل لما العينات تكون <strong>غير كافية</strong>، فتلاقي إشارتين مختلفتين طلعوا نفس العينات، ونغمة صوت بتعلى تبان كأنها بتنزل، وعجلة فيها 8 أسلاك (الزاوية <span class="m">360°/8 = 45°</span>) لما تلف <span class="m">45°</span> بين كل فريم والتاني تبان <strong>واقفة ثابتة</strong>!</p>
+                          <p style="margin:0;">تخيل الصورة متقسمة 3 طبقات فوق بعض: <strong>تردد منخفض</strong> (زي السما الزرقاء الناعمة — <bdi class="en">Low-pass</bdi>)، <strong>تردد متوسط</strong> (<bdi class="en">Band-pass</bdi>)، و<strong>تردد عالي</strong> (زي الكتابة السوداء على ورق أبيض = <strong>حواف حادة</strong> — <bdi class="en">High-pass</bdi>). ولما نجمع الـ 3 طبقات ترجع الصورة: مثلاً <span class="m">50 + 12 − 7 = 55</span> (<span class="m">Q90</span>).<br><strong>يعني إيه <bdi class="en">Aliasing</bdi>؟</strong> يعني أخدت لقطات <strong>قليلة مش كفاية</strong> لحاجة بتتحرك بسرعة! زي عجلة عربية فيها 8 أسلاك متشابهين (المسافة بينهم <span class="m">360° ÷ 8 = 45°</span>): لو الكاميرا بتصور كل ما العجلة تلف <span class="m">45°</span>، كل سلك بيروح مكان السلك اللي بعده بالضبط، فتبان في الفيديو كأنها <strong>واقفة مبتتحركش</strong> (<span class="m">Q06</span>)! وفي الصوت نغمة بتعلى تبان بتنزل (<span class="m">Q64</span>)، وفي الصور <span class="m">sin(x²+y²)</span> تعمل دوائر وهمية.</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -1745,14 +1747,14 @@
                         <span class="block-kicker">ORIGINAL ENGLISH (SLIDES 49–65)</span>
                         <ul class="verbatim-list">
                           <li><strong>Nyquist-Shannon (s.49–53):</strong> Band-limited signal (<span class="m">≤ ω₀</span>) is perfectly reconstructed at sampling period <span class="m">T = 1/(2ω₀)</span> via <span class="m">sinc(x)=sin(πx)/(πx)</span>. CG challenges: sharp triangle edges are <em>not band-limited</em>, and <span class="m">sinc</span> has <em>infinite extent</em>.</li>
-                          <li><strong>Artifacts &amp; Reduction (s.54–65):</strong> <em>Jaggies, Roping/Shimmering, Moiré</em>. Reduced via Box filter or <strong>Supersampling</strong> (2×2, 4×4, 32×32 samples/pixel) followed by <strong>Resampling</strong> (averaging down to display resolution).</li>
+                          <li><strong>Artifacts &amp; Reduction (s.54–65):</strong> <em>Jaggies, Roping/Shimmering, Moiré</em>. Reduced via Box filter or <strong>Supersampling</strong> (2×2, 4×4, 32×32 samples/pixel) followed by <strong>Resampling</strong> (averaging down to display resolution). <em>Checkerboard exact analytical coverage (s.65) is possible only in extremely rare cases, so general sampling is needed.</em></li>
                         </ul>
                       </div>
                       <div class="micro-ar">
                         <div class="ar-block">
                           <div class="ar-block-title">الشرح بالمصري</div>
                           <div class="ar-block-content">
-                            <p style="margin:0;">نظرية <strong><bdi class="en">Nyquist</bdi></strong> بتقول عشان تمنع الـ <bdi class="en">Aliasing</bdi> لازم تاخد عينات بضعف أعلى تردد على الأقل (<span class="m">T = 1/(2ω₀)</span>) مع فلتر <span class="m">sinc</span>. ولأن حواف المثلثات حادة جداً (ترددها لا نهائي) بنستخدم حل عملي وهو <strong><bdi class="en">Supersampling</bdi></strong> (ناخد 4×4 عينات جوه كل بيكسل ونحسب متوسطهم) عشان نقلل الـ <bdi class="en">Jaggies</bdi> والـ <bdi class="en">Moiré</bdi>.</p>
+                            <p style="margin:0;">نظرية <strong><bdi class="en">Nyquist</bdi></strong> بتقول عشان تمنع الـ <bdi class="en">Aliasing</bdi> لازم تاخد عينات بضعف أعلى تردد على الأقل (<span class="m">T = 1/(2ω₀)</span>) مع فلتر <span class="m">sinc</span>. ولأن حواف المثلثات حادة جداً (ترددها لا نهائي) والحل الرياضي الدقيق زي رقعة الشطرنج (<bdi class="en">Checkerboard</bdi> في سلايد 65) نادر جداً، بنستخدم الحل العملي وهو <strong><bdi class="en">Supersampling</bdi></strong> (ناخد 2×2 أو 4×4 عينات جوه كل بيكسل ونجيب متوسطهم) عشان نقلل الـ <bdi class="en">Jaggies</bdi> والـ <bdi class="en">Moiré</bdi>.</p>
                           </div>
                         </div>
                       </div>
@@ -1847,7 +1849,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري + مثال</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">التحويل المكاني دالة بتحدد لكل نقطة موقع في الفضاء، وهو المرحلة الأولى في الـ <bdi class="en">Pipeline</bdi> ومستخدم في 6 حاجات (تحريك الأجسام، الكاميرا، الأنيميشن، الإسقاط، الـ <bdi class="en">Textures</bdi>، والظلال — بس <strong>ضغط الصور</strong> مش منها!). وأقوى ميزة للتحويلات الخطية إن تركيب أكتر من تحويل خطي ورا بعض يطلع هو كمان تحويل خطي نقدر نجمّعه في مصفوفة واحدة (مع الحفاظ على الترتيب). <strong>مثال (<span class="m">Q94</span>):</strong> لو <span class="m">f(a)=(1,2)</span> و <span class="m">f(b)=(3,−1)</span> يبقى <span class="m">f(2a+b) = 2(1,2)+(3,−1) = (5,3)</span>.</p>
+                          <p style="margin:0;">تخيل التحويل المكاني زي "مكنة" بتدخلها أي نقطة وتقولك عنوانها الجديد في المكان! بنستخدمها في 6 حاجات في الجرافيكس (نحرّك أجسام، نحرّك الكاميرا، نعمل أنيميشن، نسقط 3D على 2D، نلبّس <bdi class="en">Texture</bdi>، ونعمل ظلال) — لكن <strong>ضغط الصور</strong> مالوش علاقة بيها خالص (<span class="m">Q07</span>)!<br>وليه بنحب التحويلات <strong>الخطية</strong>؟ لأنك لو عملت كذا تحويل خطي ورا بعض (تركيب)، النتيجة بتفضل تحويل خطي واحد نقدر نضرب مصفوفاتهم في مصفوفة واحدة (<span class="m">Q83</span>)! <strong>مثال (<span class="m">Q94</span>):</strong> لو <span class="m">f(a)=(1,2)</span> و <span class="m">f(b)=(3,−1)</span> يبقى <span class="m">f(2a+b) = 2(1,2)+(3,−1) = (5,3)</span>.</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -1900,7 +1902,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">إزاي عينك بتفرق بين التحريك والتكبير والدوران والإمالة من غير معادلات؟ لأن كل نوع بيحافظ على حاجات ثابتة (<bdi class="en">Invariants</bdi>): الإزاحة (<bdi class="en">Translation</bdi>) بتحفظ الفرق بين النقط بس لو مش صفرية بتحرّك نقطة الأصل فعشان كده <strong>مش خطية</strong>! أما <strong>الدوران (<bdi class="en">Rotation</bdi>)</strong> فبيتعرّف بـ 3 شروط: أصل ثابت + نفس المسافات (<span class="m">‖f(x)−f(y)‖ = ‖x−y‖</span>) + نفس التوجيه (<span class="m">det &gt; 0</span>).</p>
+                          <p style="margin:0;">تخيل إنك بتزق كرسي خطوتين يمين (<bdi class="en">Translation</bdi>): نقطة الصفر <span class="m">(0,0)</span> اتحركت من مكانها! وافتكر قاعدتنا الحديدية: التحويل الخطي <strong>مبيحركش الصفر أبداً</strong>، فعشان كده أي إزاحة مش صفرية <strong>مش خطية</strong> (<span class="m">Q58 = False</span>)!<br>أما <strong>الدوران (<bdi class="en">Rotation</bdi>)</strong> فتخيله زي عجلة الدركسيون وأنت بتلفها: (1) مركز العجلة ثابت (<bdi class="en">Fixed origin</bdi>)، (2) مقاسها مبيتمددش ولا يكش (<bdi class="en">Same distances</bdi>: <span class="m">‖f(x)−f(y)‖ = ‖x−y‖</span>)، (3) مبتتقلبش زي المراية (<bdi class="en">Same orientation</bdi>)!</p>
                         </div>
                       </div>
                       <div class="cg-memo-core">
@@ -1946,16 +1948,13 @@
                           =
                           <span class="cg-mat"><span class="cg-mat-row"><span class="cg-mat-cell">x₁ cos θ − x₂ sin θ</span></span><span class="cg-mat-row"><span class="cg-mat-cell">x₁ sin θ + x₂ cos θ</span></span></span>
                         </div>
-                        <figure class="cg-diag">
-                          <img src="assets/img/diag-rot2d.svg" alt="2D rotation basis vectors and rotation vs reflection orientation diagram" width="580" height="212" loading="lazy" decoding="async">
-                          <figcaption>يساراً: بناء أعمدة <span class="m">R(θ)</span> من تدوير <span class="m">(1,0)</span> و <span class="m">(0,1)</span> | يميناً: الدوران (<span class="m">det=+1</span>) مقابل الانعكاس (<span class="m">det=−1</span>)</figcaption>
-                        </figure>
                       </div>
                       <div class="micro-ar">
                         <div class="ar-block">
                           <div class="ar-block-title">الشرح بالمصري + مثال محلول (<span class="m">Q28</span>)</div>
                           <div class="ar-block-content">
-                            <p style="margin:0;">عشان تبني مصفوفة الدوران في 2D بزاوية <span class="m">θ</span> عكس عقارب الساعة، بتشوف المتجهين <span class="m">(1,0)</span> و <span class="m">(0,1)</span> راحوا فين وتحطهم عمودين جنب بعض: العمود الأول <span class="m">(cos θ, sin θ)</span> والعمود الثاني <span class="m">(−sin θ, cos θ)</span>. <strong>مثال (<span class="m">Q28</span>):</strong> تدوير <span class="m">(1, 1)</span> بزاوية <span class="m">+90°</span> عكس عقارب الساعة: نعوّض <span class="m">cos 90°=0, sin 90°=1</span> فتصبح <span class="m">(x, y) → (−y, x)</span>، إذن <span class="m">(1, 1) → (−1, 1)</span>!</p>
+                            <p style="margin:0;">إزاي تفتكر مصفوفة الدوران في 2D بزاوية <span class="m">θ</span> عكس عقارب الساعة من غير ما تحفظها حفظ أعمى؟ اسأل نفسك: لو لفيت سهم محور x <span class="m">(1,0)</span> بزاوية <span class="m">θ</span> هيروح فين؟ عند <span class="m">(cos θ, sin θ)</span> ← حطه <strong>عمود أول</strong>! ولو لفيت سهم محور y <span class="m">(0,1)</span> هيدخل شمال شوية عند <span class="m">(−sin θ, cos θ)</span> ← حطه <strong>عمود تاني</strong>! بس كده!<br>
+                            <strong>مثال (<span class="m">Q28</span>):</strong> لف النقطة <span class="m">(1, 1)</span> بزاوية <span class="m">+90°</span> عكس عقارب الساعة: نعوّض <span class="m">cos 90°=0</span> و <span class="m">sin 90°=1</span> فتبقى القاعدة <span class="m">(x, y) → (−y, x)</span>، إذن <span class="m">(1, 1) → (−1, 1)</span>!</p>
                           </div>
                         </div>
                       </div>
@@ -1986,7 +1985,7 @@
                         <div class="ar-block">
                           <div class="ar-block-title">الشرح بالمصري + حيلة الحفظ</div>
                           <div class="ar-block-content">
-                            <p style="margin:0;">المحور اللي بتلف حواليه بيتثبت بوضع <strong>1</strong> على القطر وأصفار في صفه وعموده (ففي الدوران حول <span class="m">x₂</span> الصف الأوسط <span class="m">(0,1,0)</span> يبقي الإحداثي التاني <span class="m">x₂</span> كما هو — <span class="m">Q12</span>). إشارة <span class="m">−s</span> فوق على اليمين في <span class="m">R_x1</span> و <span class="m">R_x3</span>، لكن في <strong><span class="m">R_x2</span> بس تحت على الشمال</strong> لأن قاعدة اليد اليمنى تلف <span class="m">+x₃</span> ناحية <span class="m">+x₁</span>! ولأن الدوران يحفظ الأطوال (1) والزوايا القائمة، فأعمدة <span class="m">R</span> هي <strong>أساس متعامد من متجهات الوحدة</strong>، وبالتالي <span class="m">RᵀR = I</span> ومعكوس الدوران ببساطة هو منقوله <span class="m">Rᵀ</span>!</p>
+                            <p style="margin:0;">تخيل سيخ شوي داخل في محور <span class="m">x₂</span> وأنت بتلفه: كل حاجة بتلف حوالين السيخ إلا الإحداثي <span class="m">x₂</span> نفسه بيفضل <strong>ثابت</strong> — وعشان كده في مصفوفة الدوران حول <span class="m">x₂</span> الصف الأوسط <span class="m">(0, 1, 0)</span> بيرجّعلك <span class="m">x₂</span> زي ما هي (<span class="m">Q12</span>)!<br>• <strong>علامة السالب فين؟</strong> في <span class="m">R_x1</span> و <span class="m">R_x3</span> السالب <span class="m">−s</span> فوق على اليمين؛ في <strong><span class="m">R_x2</span> بس</strong> السالب تحت على الشمال.<br>• <strong>وعشان ترجّع الدوران بالعكس (المعكوس <span class="m">R⁻¹</span>):</strong> بدل ما تحسب معكوس صعب، اقلب الصفوف أعمدة بس (<span class="m">Rᵀ</span>)! لأن أعمدة <span class="m">R</span> متعامدة وطول كل عمود 1 (<span class="m">Q86</span>).</p>
                           </div>
                         </div>
                       </div>
@@ -2046,7 +2045,7 @@
                       <div class="ar-block">
                         <div class="ar-block-title">الشرح بالمصري</div>
                         <div class="ar-block-content">
-                          <p style="margin:0;">شرط <span class="m">QᵀQ = I</span> معناه إن المصفوفة <strong>متعامدة (<bdi class="en">Orthogonal</bdi>)</strong> بتحفظ الأصل والمسافات، بس ممكن تكون <strong>انعكاس (<bdi class="en">Reflection</bdi>)</strong> مش دوران! عشان تفرّقهم احسب إشارة المحدد <span class="m">det(Q)</span>: لو <strong>موجب (+1)</strong> يبقى دوران يحافظ على التوجيه، ولو <strong>سالب (−1)</strong> يبقى انعكاس يعكس التوجيه. مثلاً المصفوفة بصفوف <span class="m">(−1,0)</span> و <span class="m">(0,1)</span> تقلب إشارة <span class="m">x</span> وتثبّت <span class="m">y</span> فهي انعكاس حول <strong>محور y</strong> (<span class="m">Q38</span>)، وتبديل <span class="m">(x,y)→(y,x)</span> أعمدته متعامدة <span class="m">QᵀQ=I</span> ومحدده <span class="m">0−1 = −1</span> (<span class="m">Q95</span>).</p>
+                          <p style="margin:0;">شرط <span class="m">QᵀQ = I</span> (المصفوفة المتعامدة <bdi class="en">Orthogonal</bdi>) معناه إن الشكل محافظ على مقاسه ونقطة الصفر — لكن ممكن يكون <strong>اتلفّ (دوران)</strong> وممكن يكون <strong>اتقلب زي المراية (انعكاس)</strong>! إزاي نفرّقهم في ثانية؟ بص على إشارة المحدد <span class="m">det(Q)</span>:<br>• <strong>موجب (<span class="m">+1</span>)</strong> ← <strong>دوران</strong> (إيدك اليمين فضلت يمين).<br>• <strong>سالب (<span class="m">−1</span>)</strong> ← <strong>انعكاس</strong> (زي المراية — إيدك اليمين بقت شمال!).<br><strong>مثالين من البنك:</strong> صفوف <span class="m">(−1,0)</span> و <span class="m">(0,1)</span> بتعكس إشارة <span class="m">x</span> بس وتسيب <span class="m">y</span> ثابتة (تخيل محور <span class="m">y</span> هو المراية ← انعكاس حول محور y، <span class="m">Q38</span>). وتبديل <span class="m">(x,y)→(y,x)</span> بيحقق <span class="m">QᵀQ=I</span> ومحدده <span class="m">0−1 = −1</span> (<span class="m">Q95</span>).</p>
                         </div>
                       </div>
                     </div>
