@@ -503,14 +503,22 @@
       align-items: center;
     }
 
-    /* About Ahmed Ali Page + Tasteful Subtle Gazette Animations */
-    @keyframes cgFloatSlow {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
+    /* About Ahmed Ali — Kinetic Editorial Typography & Tasteful Gazette Motion */
+    @keyframes cgLetterIn {
+      0% { opacity: 0; transform: translateY(16px) rotate(-3deg); }
+      100% { opacity: 1; transform: translateY(0) rotate(0deg); }
     }
-    @keyframes cgPulseHalo {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(175, 109, 85, 0.35), var(--frame-shadow-sm); }
-      50% { box-shadow: 0 0 0 7px rgba(175, 109, 85, 0), var(--frame-shadow-sm); }
+    @keyframes cgLetterBreathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes cgRuleExpand {
+      0% { transform: scaleX(0); opacity: 0.2; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes cgOrbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
     @keyframes cgSparkFly {
       0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
@@ -535,78 +543,113 @@
     }
 
     .cg-about-hero {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 14px;
-      padding: 28px 20px;
+      gap: 12px;
+      padding: 36px 20px 32px;
       border: 2px solid var(--border-main);
       background: var(--secondary-45);
       box-shadow: var(--frame-shadow);
       margin-bottom: var(--sp-4);
+      isolation: isolate;
     }
-    .cg-about-crest {
-      width: 78px;
-      height: 78px;
-      border: 2.5px solid var(--border-main);
-      background: var(--surface);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-en);
-      font-size: 1.65rem;
-      font-weight: 700;
+    .cg-about-orbit {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1.5px dashed var(--ink-20);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      margin-top: -130px;
+      margin-left: -130px;
+      z-index: 0;
+      pointer-events: none;
+      animation: cgOrbitSpin 26s linear infinite;
+    }
+    .cg-about-orbit::before,
+    .cg-about-orbit::after {
+      content: "✦";
+      position: absolute;
+      font-size: 0.9rem;
       color: var(--primary);
-      animation: cgFloatSlow 3.6s ease-in-out infinite, cgPulseHalo 3.6s ease-in-out infinite;
+      opacity: 0.7;
     }
-    .cg-about-name {
-      margin: 0;
-      font-family: var(--font-ar);
-      font-size: clamp(1.45rem, 3.2vw, 2rem);
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .cg-about-role {
+    .cg-about-orbit::before { top: -10px; left: 50%; transform: translateX(-50%); }
+    .cg-about-orbit::after { bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+    .cg-about-kicker {
+      position: relative;
+      z-index: 1;
       font-family: var(--font-meta);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.18em;
       color: var(--primary);
       direction: ltr;
     }
-    .cg-about-bio {
-      max-width: 60ch;
+    .cg-about-name-en {
+      position: relative;
+      z-index: 1;
       margin: 0;
-      font-size: 1rem;
-      line-height: 1.85;
+      font-family: var(--font-en);
+      font-size: clamp(2.3rem, 6.2vw, 3.85rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      cursor: default;
+    }
+    .cg-about-name-en .ch {
+      display: inline-block;
+      animation:
+        cgLetterIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+        cgLetterBreathe 3.2s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 55ms), calc(0.6s + var(--i) * 110ms);
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+    .cg-about-name-en .ch:hover {
+      color: var(--primary);
+      transform: translateY(-7px) scale(1.12);
+    }
+    .cg-about-name-en .ch.sp { width: 0.34em; animation: none; }
+    .cg-about-rule {
+      position: relative;
+      z-index: 1;
+      width: min(220px, 65%);
+      height: 3px;
+      background: var(--primary);
+      transform-origin: center;
+      animation: cgRuleExpand 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    }
+    .cg-about-dua-inline {
+      position: relative;
+      z-index: 1;
+      margin: 8px auto 6px;
+      max-width: 54ch;
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      font-weight: 700;
+      line-height: 1.95;
       color: var(--ink);
     }
 
-    .cg-dua-card {
-      position: relative;
-      border: 2px solid var(--border-main);
-      border-inline-start: 6px solid var(--accent);
-      background: var(--accent-20);
-      padding: 20px 18px;
-      box-shadow: var(--frame-shadow);
-      margin-bottom: var(--sp-4);
-      text-align: center;
-    }
-    .cg-dua-text {
-      font-size: clamp(1.04rem, 2.2vw, 1.2rem);
-      font-weight: 700;
-      line-height: 1.95;
-      margin: 10px auto 16px;
-      max-width: 56ch;
-      color: var(--ink);
-    }
     .cg-ameen-wrap {
       position: relative;
+      z-index: 1;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
+      margin-top: 4px;
     }
     .cg-ameen-btn {
       appearance: none;
@@ -875,8 +918,8 @@
           </button>
           <button type="button" class="nav-tab" role="tab" aria-selected="false" data-target="panel-about">
             <span>
-              <span class="tab-title">أحمد علي • تواصل</span>
-              <span class="tab-sub">ABOUT &amp; WHATSAPP</span>
+              <span class="tab-title font-en" style="text-align:right;">Ahmed Ali</span>
+              <span class="tab-sub">CONTACT • WHATSAPP</span>
             </span>
             <span class="tab-arrow">✦</span>
           </button>
@@ -2141,29 +2184,24 @@
         </section>
 
         <!-- ==================================================================
-             PANEL 7 — ABOUT AHMED ALI, DUA & WHATSAPP FEEDBACK
+             PANEL 7 — AHMED ALI • DUA & CONTACT (WHATSAPP)
              ================================================================== -->
         <section id="panel-about" class="view-panel">
           <div class="workspace">
             <div class="reading-column">
-              <!-- Warm Student Bio Card -->
+              <!-- Minimal Kinetic Hero: Animated English Name + Dua Only -->
               <div class="cg-about-hero">
-                <div class="cg-about-crest" aria-hidden="true">AA</div>
-                <div>
-                  <h2 class="cg-about-name">أحمد علي</h2>
-                  <div class="cg-about-role">STUDENT • HELPING CLASSMATES SUCCEED</div>
-                </div>
-                <p class="cg-about-bio">
-                  أهلاً بك يا زميلي العزيز! أنا <strong>أحمد علي</strong>، طالب زيك بحاول أساعد دفعتنا وزمايلي عن طريق تجميع المنهج وتبسيط الشرح وتنظيم بنك الأسئلة في مكان واحد سهل وواضح يساعدك تراجع بسرعة وتدخل الامتحان وأنت مطمّن. بالتوفيق لينا كلنا يا رب!
-                </p>
-              </div>
+                <div class="cg-about-orbit" aria-hidden="true"></div>
+                <span class="cg-about-kicker">BUILT FOR CLASSMATES • BY</span>
+                <h2 class="cg-about-name-en" aria-label="Ahmed Ali">
+                  <span class="ch" style="--i:0">A</span><span class="ch" style="--i:1">h</span><span class="ch" style="--i:2">m</span><span class="ch" style="--i:3">e</span><span class="ch" style="--i:4">d</span><span class="ch sp">&nbsp;</span><span class="ch" style="--i:5">A</span><span class="ch" style="--i:6">l</span><span class="ch" style="--i:7">i</span>
+                </h2>
+                <div class="cg-about-rule" aria-hidden="true"></div>
 
-              <!-- Heartfelt Dua Card + Interactive Ameen Button -->
-              <div class="cg-dua-card">
-                <span class="cg-memo-title" style="margin-bottom:4px;">دعوة حلوة قبل المذاكرة والامتحان</span>
-                <p class="cg-dua-text">
-                  «اللهم انفعنا بما علّمتنا، وعلّمنا ما ينفعنا، وزدنا علماً. اللهم يسّر لنا امتحاناتنا، وافتح علينا فتوح العارفين، وبارك لنا في وقتنا وفهمنا، واجعل هذا العمل خالصاً لوجهك الكريم وسبباً في توفيقنا جميعاً.»
+                <p class="cg-about-dua-inline">
+                  «اللهم انفعنا بما علّمتنا، وعلّمنا ما ينفعنا، وزدنا علماً. اللهم يسّر لنا امتحاناتنا، وافتح علينا فتوح العارفين، واجعل هذا العمل خالصاً لوجهك الكريم وسبباً في توفيقنا جميعاً.»
                 </p>
+
                 <div class="cg-ameen-wrap">
                   <div id="cg-ameen-burst" class="cg-ameen-burst" aria-hidden="true"></div>
                   <button type="button" id="cg-ameen-btn" class="cg-ameen-btn">آمين 🤲</button>
@@ -2171,17 +2209,17 @@
                 </div>
               </div>
 
-              <!-- Feedback & Bug Report -> Direct WhatsApp (01212173938) -->
+              <!-- Contact & Feedback -> Direct WhatsApp (01212173938) -->
               <article class="study-section">
                 <div class="section-chrome">
                   <div class="section-chrome-left">
                     <span class="sidebar-dots"><span></span><span></span></span>
-                    <span>FEEDBACK &amp; CORRECTIONS • DIRECT TO WHATSAPP</span>
+                    <span>CONTACT • DIRECT TO WHATSAPP</span>
                   </div>
                   <span class="section-chrome-right">01212173938</span>
                 </div>
                 <div class="section-inner">
-                  <h3 class="section-headline-en">Suggest an Edit or Report an Issue</h3>
+                  <h3 class="section-headline-en">Contact &amp; Feedback</h3>
                   <p class="section-headline-ar">عندك تعديل في الشرح، ملحوظة في سؤال، أو اقتراح؟ ابعتهولي مباشرة على واتساب</p>
 
                   <form id="cg-wa-form" class="cg-wa-form" novalidate>
