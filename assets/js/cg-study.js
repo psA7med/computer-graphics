@@ -1355,6 +1355,14 @@
     }
   ];
 
+  // Pre-build search haystack once for instant zero-allocation filtering
+  CG_TEST_BANK.forEach((q) => {
+    q._hay = (
+      q.id + ' ' + q.chapter + ' ' + q.slides + ' ' + q.concept + ' ' + q.stem + ' ' +
+      q.options.map((o) => o.text || '').join(' ')
+    ).toLowerCase();
+  });
+
   // Expose globally for audit/debugging
   window.CG_TEST_BANK = CG_TEST_BANK;
 
@@ -1554,6 +1562,17 @@
       t.setAttribute('aria-selected', isAct ? 'true' : 'false');
     });
 
+    // Defer Practice DOM rendering until first visit (saves 500+ DOM nodes on boot)
+    if (targetId === 'panel-practice' && !practiceMounted) {
+      practiceMounted = true;
+      if (scrollTargetId && scrollTargetId.startsWith('tb-Q')) {
+        const targetQid = scrollTargetId.slice(3);
+        const idx = CG_TEST_BANK.findIndex((q) => q.id === targetQid);
+        if (idx >= state.pageSize) state.pageSize = idx + 5;
+      }
+      renderPracticeList();
+    }
+
     if (pushHash !== false) {
       const hashStr = scrollTargetId ? `#${targetId}:${scrollTargetId}` : `#${targetId}`;
       try { history.replaceState(null, '', hashStr); } catch (_) {}
@@ -1679,15 +1698,18 @@
   }
 
   /* -------------------------------------------------------------------------
-     5. STAGE 6: INTERACTIVE 96-QUESTION TEST BANK ENGINE
+     5. STAGE 6: INTERACTIVE 96-QUESTION TEST BANK ENGINE (PROGRESSIVE RENDER)
      ------------------------------------------------------------------------- */
+  const PAGE_STEP = 20;
+  let practiceMounted = false;
   let state = {
     answers: {},    // { Q01: 'D', ... }
     revealed: {},   // { Q01: true, ... }
     filterMod: 'all',
     filterType: 'all',
     filterStatus: 'all',
-    search: ''
+    search: '',
+    pageSize: PAGE_STEP
   };
 
   function loadProgress() {
@@ -1763,11 +1785,7 @@
     if (state.filterStatus === 'answered' && !state.answers[q.id]) return false;
     if (state.search.trim()) {
       const needle = state.search.trim().toLowerCase();
-      const hay = (
-        q.id + ' ' + q.chapter + ' ' + q.slides + ' ' + q.concept + ' ' + q.stem + ' ' +
-        q.options.map((o) => o.text || '').join(' ')
-      ).toLowerCase();
-      if (!hay.includes(needle)) return false;
+      if (!q._hay.includes(needle)) return false;
     }
     return true;
   }
@@ -1814,7 +1832,7 @@
       .join('');
 
     const diagramHtml = q.diagram
-      ? `<figure class="slide-fig cg-q-diagram"><img src="${q.diagram}" alt="Diagram for ${q.id}" loading="lazy"></figure>`
+      ? `<figure class="slide-fig cg-q-diagram"><img src="${q.diagram}" alt="Diagram for ${q.id}" width="420" height="270" loading="lazy" decoding="async"></figure>`
       : '';
 
     const officialAnsObj = q.options.find((o) => o.key === q.ans);
@@ -1891,20 +1909,43 @@
   function renderPracticeList() {
     const list = document.getElementById('cg-practice-list');
     const countEl = document.getElementById('cg-filter-count');
+    const moreWrap = document.getElementById('cg-load-more-wrap');
     if (!list) return;
 
     const filtered = CG_TEST_BANK.filter(matchesFilters);
-    if (countEl) {
-      countEl.textContent = `المعروض الآن: ${filtered.length} من ${CG_TEST_BANK.length} سؤالاً`;
-    }
     renderJumpGrid(filtered);
 
     if (!filtered.length) {
-      list.innerHTML = `<div class="callout-box">لا توجد أسئلة مطابقة للفلاتر الحالية — جرّب إعادة ضبط البحث أو اختيار "الكل (96 سؤال)".</div>`;
+      if (countEl) countEl.textContent = `المعروض الآن: 0 من ${CG_TEST_BANK.length} سؤالاً`;
+      list.innerHTML = `<div class="callout-box">لا توجد أسئلة مطابقة للفلاتر الحالية — جرّب إعادة ضبط البحث أو اختيار "الكل (96)".</div>`;
+      if (moreWrap) moreWrap.innerHTML = '';
+      updateGlobalScoreCounters();
       return;
     }
 
-    list.innerHTML = filtered.map(renderQuestionCard).join('');
+    const visibleSlice = filtered.slice(0, state.pageSize);
+    if (countEl) {
+      countEl.textContent = filtered.length > visibleSlice.length
+        ? `المعروض الآن: ${visibleSlice.length} من ${filtered.length} سؤالاً (الإجمالي ${CG_TEST_BANK.length})`
+        : `المعروض الآن: ${filtered.length} من ${CG_TEST_BANK.length} سؤالاً`;
+    }
+
+    list.innerHTML = visibleSlice.map(renderQuestionCard).join('');
+
+    if (moreWrap) {
+      const remaining = filtered.length - visibleSlice.length;
+      if (remaining > 0) {
+        const nextBatch = Math.min(PAGE_STEP, remaining);
+        moreWrap.innerHTML = `
+          <div class="cg-load-more-bar">
+            <button type="button" id="cg-load-next" class="btn-editorial primary">عرض ${nextBatch} سؤالاً إضافياً</button>
+            <button type="button" id="cg-load-all" class="btn-editorial">عرض كل المتبقي (${remaining})</button>
+          </div>
+        `;
+      } else {
+        moreWrap.innerHTML = '';
+      }
+    }
     updateGlobalScoreCounters();
   }
 
@@ -1956,6 +1997,7 @@
     document.querySelectorAll('[data-filter-mod]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.filterMod = btn.getAttribute('data-filter-mod');
+        state.pageSize = PAGE_STEP;
         document.querySelectorAll('[data-filter-mod]').forEach((b) =>
           b.classList.toggle('active', b === btn)
         );
@@ -1966,6 +2008,7 @@
     document.querySelectorAll('[data-filter-type]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.filterType = btn.getAttribute('data-filter-type');
+        state.pageSize = PAGE_STEP;
         document.querySelectorAll('[data-filter-type]').forEach((b) =>
           b.classList.toggle('active', b === btn)
         );
@@ -1976,6 +2019,7 @@
     document.querySelectorAll('[data-filter-status]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.filterStatus = btn.getAttribute('data-filter-status');
+        state.pageSize = PAGE_STEP;
         document.querySelectorAll('[data-filter-status]').forEach((b) =>
           b.classList.toggle('active', b === btn)
         );
@@ -1989,6 +2033,7 @@
         const val = filterSelect.value;
         state.filterType = 'all';
         state.filterStatus = 'all';
+        state.pageSize = PAGE_STEP;
         if (val === 'MCQ' || val === 'TF') state.filterType = val;
         else if (val === 'unanswered' || val === 'wrong') state.filterStatus = val;
         renderPracticeList();
@@ -1997,9 +2042,48 @@
 
     const searchInput = document.getElementById('cg-practice-search');
     if (searchInput) {
+      let searchTimer = null;
       searchInput.addEventListener('input', () => {
-        state.search = searchInput.value;
-        renderPracticeList();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.search = searchInput.value;
+          state.pageSize = PAGE_STEP;
+          renderPracticeList();
+        }, 140);
+      });
+    }
+
+    const moreWrap = document.getElementById('cg-load-more-wrap');
+    if (moreWrap) {
+      moreWrap.addEventListener('click', (e) => {
+        if (e.target.closest('#cg-load-next')) {
+          state.pageSize += PAGE_STEP;
+          renderPracticeList();
+        } else if (e.target.closest('#cg-load-all')) {
+          state.pageSize = CG_TEST_BANK.length;
+          renderPracticeList();
+        }
+      });
+    }
+
+    // Smart Quick Jump: automatically expands pagination if target Q is beyond current page
+    const jumpGrid = document.getElementById('cg-jump-grid');
+    if (jumpGrid) {
+      jumpGrid.addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-jump]');
+        if (!link) return;
+        const qid = link.getAttribute('data-jump');
+        if (!document.getElementById('tb-' + qid)) {
+          e.preventDefault();
+          const filtered = CG_TEST_BANK.filter(matchesFilters);
+          const idx = filtered.findIndex((q) => q.id === qid);
+          if (idx >= 0) {
+            state.pageSize = Math.max(state.pageSize, idx + 5);
+            renderPracticeList();
+            const targetEl = document.getElementById('tb-' + qid);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
       });
     }
 
@@ -2169,14 +2253,23 @@
       backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     }
 
-    window.addEventListener('scroll', () => { updateReadProgress(); syncWaveScroll(); }, { passive: true });
+    let scrollRaf = false;
+    window.addEventListener('scroll', () => {
+      syncWaveScroll();
+      if (!scrollRaf) {
+        scrollRaf = true;
+        requestAnimationFrame(() => {
+          updateReadProgress();
+          scrollRaf = false;
+        });
+      }
+    }, { passive: true });
     window.addEventListener('resize', () => { flushWaves(); updateReadProgress(); }, { passive: true });
 
     buildRoadmap();
     loadProgress();
     bindPracticeEvents();
     bindAboutPage();
-    renderPracticeList();
     updateGlobalScoreCounters();
 
     // Restore hash if present

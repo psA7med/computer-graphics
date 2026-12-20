@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" width="560" height="190" role="img" aria-label="Vector addition, triangle inequality, and midpoint diagram">
+  <defs>
+    <marker id="va1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#110908"/>
+    </marker>
+    <marker id="va2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#af6d55"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="558" height="188" rx="2" fill="#f9f4f1" stroke="#110908" stroke-width="1.8"/>
+  <!-- Left Panel: Triangle Inequality -->
+  <text x="145" y="24" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#af6d55">TRIANGLE INEQUALITY: |u| + |v| ≥ |u + v|</text>
+  <polygon points="34,152 178,152 248,54" fill="#bbc686" fill-opacity="0.22"/>
+  <line x1="34" y1="152" x2="174" y2="152" stroke="#110908" stroke-width="2.6" marker-end="url(#va1)"/>
+  <line x1="178" y1="152" x2="245" y2="58" stroke="#110908" stroke-width="2.6" marker-end="url(#va1)"/>
+  <line x1="34" y1="152" x2="243" y2="57" stroke="#af6d55" stroke-width="3" marker-end="url(#va2)"/>
+  <text x="106" y="171" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#110908">u</text>
+  <text x="225" y="114" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#110908">v</text>
+  <text x="122" y="94" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#af6d55">u + v (shortest)</text>
+
+  <!-- Divider -->
+  <line x1="286" y1="18" x2="286" y2="172" stroke="#110908" stroke-opacity="0.25" stroke-dasharray="4,4"/>
+
+  <!-- Right Panel: Vector B - A & Midpoint -->
+  <text x="425" y="24" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#af6d55">VECTOR A→B = B − A  &amp;  MIDPOINT</text>
+  <line x1="322" y1="156" x2="365" y2="72" stroke="#110908" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="322" y1="156" x2="508" y2="112" stroke="#110908" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="365" y1="72" x2="502" y2="110" stroke="#af6d55" stroke-width="2.8" marker-end="url(#va2)"/>
+  <circle cx="322" cy="156" r="3.5" fill="#110908"/>
+  <text x="312" y="168" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#110908">O</text>
+  <circle cx="365" cy="72" r="4.5" fill="#110908"/>
+  <text x="355" y="61" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#110908">A</text>
+  <circle cx="508" cy="112" r="4.5" fill="#110908"/>
+  <text x="515" y="116" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#110908">B</text>
+  <circle cx="436" cy="92" r="5" fill="#bbc686" stroke="#110908" stroke-width="1.8"/>
+  <text x="444" y="76" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#110908">m = (A+B)/2</text>
+  <text x="430" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#af6d55">B − A</text>
+</svg>
